@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0718">
+  <meta name="description" content="Browse useful player commands for FRAGRANT MC.">
+  <title>Commands · FRAGRANT MC</title>
+  <link rel="icon" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .commands-toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0 18px;
+    }
+    .commands-toolbar input,
+    .commands-toolbar select {
+      min-width: 220px;
+      flex: 1;
+      padding: 12px 14px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+    }
+    .commands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .command-card { min-width: 0; }
+    .command-card code {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .command-card p {
+      margin: 8px 0 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .command-category {
+      display: inline-flex;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(124, 255, 178, .10);
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .commands-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .command-card[hidden] { display: none !important; }
+    @media (max-width: 900px) {
+      .commands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .commands-grid { grid-template-columns: 1fr; }
+      .commands-toolbar input,
+      .commands-toolbar select { min-width: 100%; }
+    }
+  </style>
+</head>
+<body data-page="commands">
+  <!-- Header, footer and loading screen are injected by assets/js/main.js -->
+  <main>
+    <section class="page-head container">
+      <div class="eyebrow">Survival handbook</div>
+      <h1>Player Commands</h1>
+      <p>Find useful commands for exploring, trading, protecting your builds and playing on FRAGRANT MC.</p>
+    </section>
+
+    <section class="section container">
+      <div class="commands-toolbar">
+        <input id="command-search" type="search" placeholder="Search commands..." aria-label="Search commands">
+        <select id="command-filter" aria-label="Filter commands by category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="commands-meta">
+        <span id="command-count" aria-live="polite">Loading commands...</span>
+        <span>Some commands may require permissions or may depend on plugin availability.</span>
+      </div>
+
+      <div class="commands-grid" id="commands-list"></div>
+      <p class="muted" id="no-commands" hidden>No commands match your search.</p>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const COMMANDS = [
+      { category: 'Starter', command: '/spawn', description: 'Return to server spawn.' },
+      { category: 'Starter', command: '/rules', description: 'Read the server rules.' },
+      { category: 'Starter', command: '/kit', description: 'View available kits.' },
+      { category: 'Starter', command: '/help', description: 'View help topics.' },
+      { category: 'Teleportation', command: '/rtp', description: 'Teleport to a random location.' },
+      { category: 'Teleportation', command: '/pwarp', description: 'Visit player warps.' },
+      { category: 'Teleportation', command: '/tpa', description: 'Request to teleport to a player.' },
+      { category: 'Teleportation', command: '/tpaccept', description: 'Accept a teleport request.' },
+      { category: 'Teleportation', command: '/tpadeny', description: 'Deny a teleport request.' },
+      { category: 'Teleportation', command: '/back', description: 'Return to your previous location, including your death location if supported.' },
+      { category: 'Economy', command: '/balance', description: 'Check your money balance.' },
+      { category: 'Economy', command: '/pay', description: 'Send money to another player.' },
+      { category: 'Economy', command: '/sell', description: 'Use the server selling feature, if enabled.' },
+      { category: 'Shops', command: '/shop', description: 'Open the server shop.' },
+      { category: 'Shops', command: '/sellgui', description: 'Open the selling GUI.' },
+      { category: 'Shops', command: '/scrollshop', description: 'Open the custom enchantment scroll shop.' },
+      { category: 'Shops', command: '/ce', description: 'Open the custom enchantment shop.' },
+      { category: 'Shops', command: '/claimshop', description: 'Open the claim shop.' },
+      { category: 'Shops', command: '/ah', description: 'Browse the player auction house, if enabled.' },
+      { category: 'Claims', command: '/trust', description: 'Give another player access to your claim.' },
+      { category: 'Claims', command: '/claims', description: 'View claim help.' },
+      { category: 'Player settings', command: '/nv', description: 'Toggle night vision, if enabled for players.' },
+      { category: 'Player settings', command: '/pvp', description: 'Toggle your PvP setting where supported.' },
+      { category: 'Player settings', command: '/settings', description: 'Open the server settings GUI.' },
+      { category: 'Social', command: '/msg', description: 'Send a private message.' },
+      { category: 'Social', command: '/warp', description: 'View or travel to server warps.' },
+      { category: 'Support', command: '/needstaff', description: 'Request assistance from online staff.' },
+      { category: 'Progression', command: '/rank', description: 'Open the grindable ranks menu.' },
+      { category: 'Utility', command: '/graves', description: 'Open your graves record or grave menu.' },
+    ];
+
+    const searchInput = document.getElementById('command-search');
+    const filterSelect = document.getElementById('command-filter');
+    const commandList = document.getElementById('commands-list');
+    const commandCount = document.getElementById('command-count');
+    const noCommands = document.getElementById('no-commands');
+
+    const escapeHTML = (value) => String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+
+    const categories = [...new Set(COMMANDS.map(item => item.category))];
+    filterSelect.innerHTML += categories.map(category =>
+      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+    ).join('');
+
+    function renderCommands() {
+      const term = searchInput.value.trim().toLowerCase();
+      const category = filterSelect.value;
+
+      const filtered = COMMANDS.filter(item =>
+        (category === 'all' || item.category === category) &&
+        `${item.command} ${item.description} ${item.category}`.toLowerCase().includes(term)
+      );
+
+      commandList.innerHTML = filtered.map(item => `
+        <article class="card command-card">
+          <code>${escapeHTML(item.command)}</code>
+          <p>${escapeHTML(item.description)}</p>
+          <span class="command-category">${escapeHTML(item.category)}</span>
+        </article>
+      `).join('');
+
+      commandCount.textContent = `Showing ${filtered.length} of ${COMMANDS.length} commands`;
+      noCommands.hidden = filtered.length !== 0;
+    }
+
+    searchInput.addEventListener('input', renderCommands);
+    filterSelect.addEventListener('change', renderCommands);
+    renderCommands();
+  </script>
+</body>
+</html>

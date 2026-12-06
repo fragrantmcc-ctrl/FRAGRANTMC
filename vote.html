@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0718">
+  <meta name="description" content="Join FRAGRANT MC — a semi-vanilla Minecraft survival community for Java and Bedrock players.">
+  <title>Vote · FRAGRANT MC</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="vote">
+  <!-- Header, footer and loading screen are added by assets/js/main.js -->
+
+<fix this part, so i can add a destination btn -   <main>
+    <section class="page-head container">
+      <div class="eyebrow">Support the server</div>
+      <h1>Vote for FRAGRANT MC</h1>
+      <p>Voting helps new players find us. Vote on every site daily to earn rewards in game.</p>
+    </section>
+
+    <section class="section container">
+      <!-- Vote sites are listed in assets/js/config.js -->
+      <div class="grid grid-5" id="vote-list"></div>
+
+      <div class="card" style="margin-top:20px;text-align:center">
+        <h3 style="margin:0 0 6px">How voting works</h3>
+        <p class="muted" style="margin:0">Enter your exact Minecraft username on each site. Rewards are delivered when you are online. Bedrock players may need a dot (.) before their name.</p>
+      </div>
+    </section>
+  </main>
+
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('vote-list').innerHTML = CONFIG.voteSites.map((v, i) => `
+      <article class="card vote-card">
+        <div class="vote-num">${i + 1}</div>
+        <h3>${FM.esc(v.name)}</h3>
+        <p>${FM.esc(v.reward)}</p>
+        <a class="btn btn-primary btn-sm" href="${FM.esc(v.url)}" target="_blank" rel="noopener">Vote now</a>
+      </article>`).join('');
+  </script>
+</body>
+</html>

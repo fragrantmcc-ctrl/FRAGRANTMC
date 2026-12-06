@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100d">
+  <meta name="description" content="Meet the FRAGRANT MC staff team.">
+  <title>Staff · FRAGRANT MC</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .staff-group {
+      margin-bottom: 55px;
+    }
+
+    .staff-group h2 {
+      margin-bottom: 22px;
+    }
+
+    .staff-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 310px;
+      padding: 0 !important;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      isolation: isolate;
+      transition: transform .3s ease, border-color .3s ease;
+      cursor: pointer;
+    }
+
+    .staff-card:hover,
+    .staff-card:focus-within {
+      transform: translateY(-7px);
+      border-color: #43e58b;
+    }
+
+    .staff-character {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 50% 85%, rgba(67,229,139,.16), transparent 70%);
+    }
+
+    .staff-character img {
+      width: 190px;
+      height: 285px;
+      object-fit: cover;
+      object-position: top center;
+      transform: scale(1);
+      transform-origin: top center;
+      transition: transform .45s cubic-bezier(.2,.8,.2,1);
+      image-rendering: pixelated;
+}
+
+.staff-card:hover .staff-character img,
+.staff-card:focus-within .staff-character img {
+  transform: scale(1.12);
+}
+    .staff-card:hover .staff-character img,
+    .staff-card:focus-within .staff-character img {
+      transform: scale(1.65);
+    }
+
+    .staff-info {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 17px 12px 20px;
+      background: linear-gradient(transparent, rgba(7,16,13,.96) 18%);
+    }
+
+    .staff-info strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .staff-info .role-tag {
+      display: inline-block;
+      font-size: 11px;
+    }
+
+    .staff-motd {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 22px;
+      text-align: center;
+      background: rgba(5, 15, 10, .91);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .staff-card:hover .staff-motd,
+    .staff-card:focus-within .staff-motd {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .staff-motd-label {
+      color: #7cffb2;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .staff-motd p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #e2eee6;
+      margin: 0;
+    }
+
+    .staff-empty {
+      padding: 25px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .staff-card,
+      .staff-character img,
+      .staff-motd {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="staff">
+
+  <main>
+    <section class="page-head container">
+      <div class="eyebrow">Meet the team</div>
+      <h1>Our Staff</h1>
+      <p>
+        The people behind FRAGRANT MC.
+        Need help? Use /needstaff in-game or open a Discord ticket.
+      </p>
+    </section>
+
+    <section class="section container">
+      <div id="staff-list"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    const STAFF_MOTD = {
+      OWNER: "Building a world worth coming back to.",
+      MODERATOR: "Keeping the community safe and welcoming.",
+      HELPER: "Here to help whenever you need assistance.",
+      STAFF: "Learning, helping, and growing with the team.",
+    };
+
+    function getStaffMotd(group) {
+      const key = group.toUpperCase();
+      return STAFF_MOTD[key] ||
+        "Proud to be part of the FRAGRANT MC community.";
+    }
+
+    document.getElementById('staff-list').innerHTML =
+      CONFIG.staff.map(g => `
+        <div class="staff-group">
+          <h2>${FM.esc(g.group)}</h2>
+
+          ${g.members.length ? `
+            <div class="grid grid-4">
+              ${g.members.map(name => `
+                <article class="card staff-card" tabindex="0">
+
+                  <div class="staff-character">
+                    <img
+                      src="https://mc-heads.net/body/${encodeURIComponent(name)}/200"
+                      alt="${FM.esc(name)} Minecraft character"
+                      loading="lazy"
+                    >
+                  </div>
+
+                  <div class="staff-info">
+                    <strong>${FM.esc(name)}</strong>
+                    <span class="role-tag">${FM.esc(g.group)}</span>
+                  </div>
+
+                  <div class="staff-motd">
+                    <span class="staff-motd-label">Message of the Day</span>
+                    <p>${FM.esc(getStaffMotd(g.group))}</p>
+                  </div>
+
+                </article>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="card staff-empty">
+              No ${FM.esc(g.group.toLowerCase())}s yet.
+              Interested? Apply on our Discord.
+            </div>
+          `}
+        </div>
+      `).join('');
+  </script>
+
+</body>
+</html>

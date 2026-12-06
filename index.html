@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0718">
+  <meta name="description" content="Join FRAGRANT MC — a semi-vanilla Minecraft survival community for Java and Bedrock players.">
+  <title>FRAGRANT MC</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <!-- Header, footer and loading screen are added by assets/js/main.js -->
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="hero container">
+      <img class="hero-mascot" src="assets/images/mascot.png" alt="FRAGRANT MC mascot">
+
+      <span class="status-pill js-status">
+        <span class="status-dot"></span>
+        <span class="js-status-text">Checking server…</span>
+      </span>
+
+      <h1>FRAGRANT MC</h1>
+      <p class="smallcaps">
+        FRAGRANT MC is a cozy, semi-vanilla Minecraft community for Java and Bedrock players.
+        Relax, build, explore, grind, join events, or simply hang out and make memories with friends.
+        Join us at <strong data-fill="serverAddress"></strong>!
+      </p>
+      <p class="hero-connect">
+        IP: <strong data-fill="serverAddress"></strong> &nbsp;·&nbsp; Bedrock Port: <strong data-fill="bedrockPort"></strong>
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary js-copy-ip" type="button">⛏ Play Now</button>
+        <a class="btn btn-discord" data-discord href="#" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </section>
+
+    <!-- ======================= FEATURES ======================= -->
+    <section class="section container">
+      <div class="grid grid-3">
+        <article class="card feature">
+          <div class="feature-icon">⚒️</div>
+          <h3>Semi-Vanilla Survival</h3>
+          <p>Classic survival with quality-of-life additions that make every session smoother.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature-icon">💰</div>
+          <h3>Player Economy</h3>
+          <p>Trade, earn and save with shops, an auction house and player warps.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature-icon">⭐</div>
+          <h3>Skills &amp; Jobs</h3>
+          <p>Level up skills, take on jobs and climb the grindable ranks as you play.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature-icon">🧭</div>
+          <h3>Explore Freely</h3>
+          <p>Use /rtp to head into the wild and find the perfect place to settle.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature-icon">🛡️</div>
+          <h3>Land Claims</h3>
+          <p>Protect your builds and trust friends to share your land.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature-icon">🎮</div>
+          <h3>Java &amp; Bedrock</h3>
+          <p>Play together across both editions on the same world.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
