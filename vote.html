@@ -17,7 +17,7 @@
 <body data-page="vote">
   <!-- Header, footer and loading screen are added by assets/js/main.js -->
 
-<fix this part, so i can add a destination btn -   <main>
+  <main>
     <section class="page-head container">
       <div class="eyebrow">Support the server</div>
       <h1>Vote for FRAGRANT MC</h1>
@@ -38,13 +38,14 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/audio.js"></script>
   <script>
     document.getElementById('vote-list').innerHTML = CONFIG.voteSites.map((v, i) => `
       <article class="card vote-card">
         <div class="vote-num">${i + 1}</div>
         <h3>${FM.esc(v.name)}</h3>
         <p>${FM.esc(v.reward)}</p>
-        <a class="btn btn-primary btn-sm" href="${FM.esc(v.url)}" target="_blank" rel="noopener">Vote now</a>
+        <a class="btn btn-primary btn-sm" href="${FM.esc(v.url)}" target="_blank" rel="noopener">${FM.esc(v.label || 'Vote now')} ↗</a>
       </article>`).join('');
   </script>
 </body>

@@ -8,11 +8,13 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   window.FM = { esc };
 
-  /* ---------- Menu items (Blog removed) ---------- */
+  /* ---------- Menu items ---------- */
   const NAV = [
     ['home', 'Home', 'index.html'],
+    ['howto', 'How to Play', 'howto.html'],
     ['vote', 'Vote', 'vote.html'],
     ['online', 'Online', 'online.html'],
+    ['leaderboards', 'Leaderboards', 'leaderboards.html'],
     ['commands', 'Commands', 'commands.html'],
     ['staff', 'Staff', 'staff.html'],
     ['rules', 'Rules', 'rules.html'],
@@ -21,6 +23,9 @@
 
   /* ---------- Loading screen ---------- */
   document.body.insertAdjacentHTML('afterbegin', `
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="embers" aria-hidden="true">${Array.from({ length: 22 }, (_, i) =>
+      `<i style="--x:${(i * 47) % 100}%;--s:${2 + (i * 7) % 4}px;--d:${9 + (i * 5) % 11}s;--delay:${-((i * 3) % 14)}s;--dx:${((i * 13) % 40) - 20}px"></i>`).join('')}</div>
     <div class="loader" id="loader">
       <div class="loader-inner">
         <img src="assets/images/loading.png" alt="">
@@ -47,6 +52,9 @@
       </nav>
     </header>`);
 
+  const mainEl = document.querySelector('main');
+  if (mainEl) mainEl.id = 'main';
+
   const loader = document.getElementById('loader');
   window.addEventListener('load', () => loader.classList.add('done'));
   setTimeout(() => loader.classList.add('done'), 3000);
@@ -55,7 +63,7 @@
   const toggle = document.querySelector('.menu-toggle');
   const links = document.getElementById('nav-links');
   const mobileStore = document.querySelector('[data-mobile-store]');
-  const syncMobileStore = () => { mobileStore.style.display = window.innerWidth <= 960 ? '' : 'none'; };
+  const syncMobileStore = () => { mobileStore.style.display = window.innerWidth <= 1160 ? '' : 'none'; };
   syncMobileStore();
   window.addEventListener('resize', syncMobileStore);
   toggle.addEventListener('click', () => {
@@ -75,7 +83,7 @@
               <strong>${esc(C.serverName)}</strong>
               <small>Minecraft Network</small>
               <p>A semi-vanilla survival world for Java and Bedrock players.</p>
-              <span class="footer-ip">${esc(C.serverAddress)} · Bedrock ${esc(C.bedrockPort)}</span>
+              <span class="footer-ip">${esc(C.serverAddress)} · Bedrock port ${esc(C.bedrockPort)}</span>
               <div class="footer-btns">
                 <a class="btn btn-discord btn-sm" href="${esc(C.discordUrl)}" target="_blank" rel="noopener">Discord</a>
                 <a class="btn btn-ghost btn-sm" href="store.html">Store</a>
@@ -85,11 +93,12 @@
           <div>
             <h4>Navigate</h4>
             <div class="footer-links">
+              <a href="howto.html">How to Play</a>
               <a href="store.html">Store</a>
               <a href="vote.html">Vote</a>
               <a href="online.html">Online</a>
+              <a href="leaderboards.html">Leaderboards</a>
               <a href="staff.html">Staff</a>
-              <a href="faq.html">FAQs</a>
             </div>
           </div>
           <div>
@@ -108,10 +117,13 @@
         </div>
       </div>
     </footer>
-    <button class="ip-chip js-copy-ip" type="button">
-      <span>⛏</span>
-      <span><strong>${esc(C.serverAddress)}</strong><small>Click to copy network IP</small></span>
-    </button>
+    <div class="dock" id="dock">
+      <!-- the music player is added here by assets/js/audio.js -->
+      <button class="ip-chip js-copy-ip" type="button" aria-label="Copy server IP ${esc(C.serverAddress)}">
+        <span>⧉</span>
+        <span><strong>Copy IP</strong><small>${esc(C.serverAddress)}</small></span>
+      </button>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
   /* ---------- Toast ---------- */
@@ -124,15 +136,29 @@
     timer = setTimeout(() => toast.classList.remove('show'), 2200);
   };
 
-  /* ---------- Copy IP (any element with class js-copy-ip) ---------- */
-  document.addEventListener('click', async e => {
-    if (!e.target.closest('.js-copy-ip')) return;
+  /* ---------- Copy helper ---------- */
+  FM.copy = async (text, okMsg) => {
     try {
-      await navigator.clipboard.writeText(C.serverAddress);
-      FM.toast('Server IP copied! See you in game.');
+      await navigator.clipboard.writeText(text);
+      FM.toast(okMsg || 'Copied!');
     } catch {
-      FM.toast('Server IP: ' + C.serverAddress);
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+      FM.toast(ok ? (okMsg || 'Copied!') : text);
     }
+    if (window.FMAudio) FMAudio.play('copy');
+  };
+
+  /* Any element with class js-copy-ip copies the IP; data-copy="text" copies that text */
+  document.addEventListener('click', e => {
+    const custom = e.target.closest('[data-copy]');
+    if (custom) { FM.copy(custom.dataset.copy, custom.dataset.copyMsg || 'Copied!'); return; }
+    if (!e.target.closest('.js-copy-ip')) return;
+    FM.copy(C.serverAddress, 'Server IP copied! See you in game.');
   });
 
   /* ---------- Fill simple placeholders ---------- */

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0718">
   <meta name="description" content="Join FRAGRANT MC — a semi-vanilla Minecraft survival community for Java and Bedrock players.">
+  <meta property="og:title" content="FRAGRANT MC">
+  <meta property="og:description" content="A cozy, semi-vanilla Minecraft community for Java and Bedrock players. Join at play.fragrantmc.fun">
+  <meta property="og:type" content="website">
   <title>FRAGRANT MC</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
@@ -37,8 +40,26 @@
       </p>
 
       <div class="hero-actions">
-        <button class="btn btn-primary js-copy-ip" type="button">⛏ Play Now</button>
+        <button class="btn btn-primary js-copy-ip" type="button">⛏ Copy IP &amp; Play</button>
+        <a class="btn btn-ghost" href="howto.html">How to Play</a>
         <a class="btn btn-discord" data-discord href="#" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </section>
+
+    <!-- ======================= CONNECT ======================= -->
+    <section class="section section-tight container">
+      <div class="connect-grid">
+        <article class="card connect-card">
+          <h3>Java Edition <span class="edition-badge">PC</span></h3>
+          <p>Multiplayer → Add Server → paste the address.</p>
+          <div class="connect-row"><span>Address</span><code data-fill="serverAddress"></code><button class="btn btn-ghost btn-sm js-copy-ip" type="button">Copy</button></div>
+        </article>
+        <article class="card connect-card">
+          <h3>Bedrock Edition <span class="edition-badge">Mobile · Console · Win 10/11</span></h3>
+          <p>Play → Servers → Add Server → address and port.</p>
+          <div class="connect-row"><span>Address</span><code data-fill="bedrockAddress"></code><button class="btn btn-ghost btn-sm js-copy-ip" type="button">Copy</button></div>
+          <div class="connect-row"><span>Port</span><code data-fill="bedrockPort"></code><button class="btn btn-ghost btn-sm" type="button" data-copy="19164" data-copy-msg="Bedrock port copied!" id="copy-port">Copy</button></div>
+        </article>
       </div>
     </section>
 
@@ -77,9 +98,34 @@
         </article>
       </div>
     </section>
+
+    <!-- ======================= TOP PLAYERS ======================= -->
+    <section class="section section-tight container">
+      <div class="section-title">
+        <h2>👑 Top Players</h2>
+        <a href="leaderboards.html">See full leaderboards →</a>
+      </div>
+      <div class="champs" id="champs"></div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="section container">
+      <div class="card cta">
+        <h2>Ready to start your story?</h2>
+        <p>Grab the IP, jump in, and say hi. Our community is friendly and always happy to help new players.</p>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="btn btn-primary" href="howto.html">How to Play</a>
+          <a class="btn btn-ghost" href="online.html">Who's online?</a>
+          <a class="btn btn-ghost" href="vote.html">Vote for us</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/leaderboards.js"></script>
+  <script>document.getElementById('copy-port').dataset.copy = String(CONFIG.bedrockPort);</script>
 </body>
 </html>

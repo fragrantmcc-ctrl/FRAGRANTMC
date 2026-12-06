@@ -139,6 +139,7 @@
           </div>
 
           <p class="muted online-note" id="last-checked">Last checked: not yet</p>
+          <p class="muted online-note" style="margin-top:4px">Updates automatically every 30 seconds.</p>
 
           <div class="online-actions">
             <button class="btn btn-primary" type="button" id="refresh">Refresh status ↻</button>
@@ -155,7 +156,7 @@
             <span class="muted">Bedrock port</span>
             <strong id="bedrock-port">—</strong>
           </div>
-          <p class="muted connection-help">Use the server address above to connect. Java players can use the configured server address; Bedrock players should also enter the Bedrock port.</p>
+          <p class="muted connection-help">Use the server address above to connect. Java players can use the configured server address; Bedrock players should also enter the Bedrock port. <a href="howto.html" style="color:var(--accent-2);text-decoration:underline">Step-by-step guide</a></p>
           <button class="btn btn-ghost" type="button" id="copy-address" style="width:100%;margin-top:14px">Copy server address</button>
         </aside>
       </div>
@@ -169,6 +170,7 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/audio.js"></script>
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
@@ -232,12 +234,14 @@
         });
       }
 
-      async function loadStatus() {
+      async function loadStatus(silent) {
         refreshButton.disabled = true;
-        refreshButton.textContent = 'Refreshing…';
-        setStatus('checking', 'Checking server…');
-        count.textContent = '— / —';
-        showMessage('Loading player list…');
+        if (!silent) {
+          refreshButton.textContent = 'Refreshing…';
+          setStatus('checking', 'Checking server…');
+          count.textContent = '— / —';
+          showMessage('Loading player list…');
+        }
 
         try {
           const endpoint = 'https://api.mcstatus.io/v2/status/java/'
@@ -270,7 +274,7 @@
         }
       }
 
-      refreshButton.addEventListener('click', loadStatus);
+      refreshButton.addEventListener('click', () => loadStatus());
 
       $('copy-address').addEventListener('click', async () => {
         try {
@@ -288,6 +292,7 @@
       });
 
       loadStatus();
+      setInterval(() => { if (!document.hidden && !refreshButton.disabled) loadStatus(true); }, 30000);
     })();
   </script>
 </body>
