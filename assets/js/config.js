@@ -47,10 +47,11 @@ const CONFIG = {
      hearts: (optional) 1–10, overrides the rank's default hearts            */
   staff: [
     { name: 'GengGinerr', ranks: ['OWNER', 'DEVELOPER'], motd: 'Building a world worth coming back to.' },
-    { name: 'Krimmmmm',   ranks: ['MODERATOR'],          motd: 'Keeping the community safe and welcoming.' },
-    { name: 'SnowFroste', ranks: ['HELPER'],             motd: 'Here to help whenever you need assistance.' },
-    { name: 'seannn2001', ranks: ['STAFF'],              motd: 'Learning, helping, and growing with the team.' },
-    { name: '.galvsteel', ranks: ['STAFF'],              motd: 'Learning, helping, and growing with the team.' }
+    { name: 'Krimmmmm',   ranks: ['MODERATOR'],          motd: 'One warning is a courtesy. The second is a consequence.' },
+    { name: 'SnowFroste', ranks: ['HELPER'],             motd: 'Ruthlessness is mercy upon ourselves.' },
+    { name: '.galvsteel', ranks: ['STAFF'], motd: 'Here to keep things fair, friendly, and fun.' },
+    { name: 'santosdavid0516', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
+    { name: '_GamerRush', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'}
   ],
 
   /* Badge colours + default hearts for each rank (add your own ranks here) */

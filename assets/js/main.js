@@ -24,7 +24,7 @@
   /* ---------- Loading screen ---------- */
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="embers" aria-hidden="true">${Array.from({ length: 22 }, (_, i) =>
+    <div class="embers" aria-hidden="true">${Array.from({ length: 14 }, (_, i) =>
       `<i style="--x:${(i * 47) % 100}%;--s:${2 + (i * 7) % 4}px;--d:${9 + (i * 5) % 11}s;--delay:${-((i * 3) % 14)}s;--dx:${((i * 13) % 40) - 20}px"></i>`).join('')}</div>
     <div class="loader" id="loader">
       <div class="loader-inner">
@@ -47,7 +47,6 @@
         </div>
         <div class="nav-right">
           <a class="btn btn-primary btn-sm" href="store.html">🛒 Store</a>
-          <img class="nav-mascot" src="assets/images/mascot-small.png" alt="">
         </div>
       </nav>
     </header>`);
@@ -72,6 +71,19 @@
     toggle.textContent = open ? 'Close' : 'Menu';
   });
 
+  const closeMenu = () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = 'Menu';
+  };
+  links.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { closeMenu(); toggle.focus(); } });
+
+  const header = document.querySelector('.header');
+  const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
   /* ---------- Footer + floating IP + toast ---------- */
   document.body.insertAdjacentHTML('beforeend', `
     <footer class="footer">
@@ -81,9 +93,9 @@
             <img src="assets/images/logo.png" alt="">
             <div>
               <strong>${esc(C.serverName)}</strong>
-              <small>Minecraft Network</small>
+              <small>A world worth coming back to.</small>
               <p>A semi-vanilla survival world for Java and Bedrock players.</p>
-              <span class="footer-ip">${esc(C.serverAddress)} · Bedrock port ${esc(C.bedrockPort)}</span>
+              <span class="footer-ip">${esc(C.serverAddress)} &nbsp;|&nbsp; Bedrock port ${esc(C.bedrockPort)}</span>
               <div class="footer-btns">
                 <a class="btn btn-discord btn-sm" href="${esc(C.discordUrl)}" target="_blank" rel="noopener">Discord</a>
                 <a class="btn btn-ghost btn-sm" href="store.html">Store</a>
@@ -118,7 +130,6 @@
       </div>
     </footer>
     <div class="dock" id="dock">
-      <!-- the music player is added here by assets/js/audio.js -->
       <button class="ip-chip js-copy-ip" type="button" aria-label="Copy server IP ${esc(C.serverAddress)}">
         <span>⧉</span>
         <span><strong>Copy IP</strong><small>${esc(C.serverAddress)}</small></span>
@@ -183,9 +194,14 @@
     });
     fetch(`https://api.mcstatus.io/v2/status/java/${C.serverAddress}:${C.javaPort}`)
       .then(r => { if (!r.ok) throw 0; return r.json(); })
-      .then(d => d.online
-        ? set('online', `${C.serverName} is Online · ${d.players.online} playing`)
-        : set('offline', `${C.serverName} is Offline`))
+      .then(d => {
+        if (d.online) {
+          set('online', `Online now · ${d.players.online} playing`);
+          document.querySelectorAll('[data-online]').forEach(el => { el.textContent = `${d.players.online}${d.players.max ? ' / ' + d.players.max : ''}`; });
+        } else {
+          set('offline', 'Server is offline');
+        }
+      })
       .catch(() => set(null, 'Status unavailable'));
   }
 })();
