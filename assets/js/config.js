@@ -50,8 +50,7 @@ const CONFIG = {
     { name: 'Krimmmmm',   ranks: ['MODERATOR'],          motd: 'One warning is a courtesy. The second is a consequence.' },
     { name: 'SnowFroste', ranks: ['HELPER'],             motd: 'Ruthlessness is mercy upon ourselves.' },
     { name: '.galvsteel', ranks: ['STAFF'], motd: 'Here to keep things fair, friendly, and fun.' },
-    { name: 'santosdavid0516', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
-    { name: '_GamerRush', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'}
+    { name: 'santosdavid0516', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'}
   ],
 
   /* Badge colours + default hearts for each rank (add your own ranks here) */
