@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100D">
+  <meta name="description" content="Fragrant MC is a semi-vanilla survival Minecraft server for Java and Bedrock. A world worth coming back to. Join at play.fragrantmc.fun">
+  <meta property="og:title" content="Fragrant MC — A world worth coming back to.">
+  <meta property="og:description" content="A semi-vanilla survival server for Java and Bedrock players. Join at play.fragrantmc.fun">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://fragrantmc.fun/assets/images/mascot-small.png">
+  <title>Fragrant MC — A world worth coming back to.</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500..700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home" class="gated">
+
+  <!-- ======= Entry gate: 10 second loading screen + human verification (see assets/js/main.js) ======= -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-glow" aria-hidden="true"></div>
+    <div class="gate-card">
+      <div class="gate-step" id="gate-loading">
+        <img class="gate-logo" src="assets/images/loading.png" alt="">
+        <h2 id="gate-title">FRAGRANT MC</h2>
+        <p class="gate-msg" id="gate-msg" aria-live="polite">Loading world…</p>
+        <div class="gate-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gate-fill"></i></div>
+        <div class="gate-meta"><span id="gate-pct">0%</span><span id="gate-sec">10s</span></div>
+      </div>
+      <div class="gate-step" id="gate-verify" hidden>
+        <img class="gate-logo sm" src="assets/images/logo.png" alt="">
+        <h2>Quick check</h2>
+        <p class="gate-msg">Please confirm you are human to continue.</p>
+        <p class="gate-ask">Click the <b id="gate-target">Diamond</b></p>
+        <div class="gate-grid" id="gate-grid" role="group" aria-label="Choose the correct item"></div>
+        <label class="gate-hp" aria-hidden="true">Leave this empty <input type="text" id="gate-hp" tabindex="-1" autocomplete="off"></label>
+        <p class="gate-err" id="gate-err" role="alert" hidden></p>
+      </div>
+      <div class="gate-step" id="gate-ok" hidden>
+        <div class="gate-check" aria-hidden="true">✓</div>
+        <h2>Verified</h2>
+        <p class="gate-msg">Welcome to FRAGRANT MC!</p>
+      </div>
+    </div>
+  </div>
+  <noscript><p style="position:fixed;inset:auto 0 0 0;z-index:999;margin:0;padding:12px;background:#111;color:#fff;text-align:center">This website needs JavaScript to run.</p></noscript>
+
+  <!-- Header, footer, dock and music panel are added by assets/js/main.js and audio.js.
+       Every page below is a "view": the router (main.js) shows one at a time, so the site never reloads. -->
+  <main id="main" tabindex="-1">
+    <div class="view" data-view="home" data-title="Fragrant MC — A world worth coming back to." hidden>
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g class="layer" data-speed="0.10"><path d="M0,520 L0,370 L0,370 L40,370 L40,410 L80,410 L80,450 L120,450 L120,410 L160,410 L160,410 L200,410 L200,450 L240,450 L240,450 L280,450 L280,450 L320,450 L320,450 L360,450 L360,450 L400,450 L400,410 L440,410 L440,410 L480,410 L480,450 L520,450 L520,410 L560,410 L560,450 L600,450 L600,410 L640,410 L640,410 L680,410 L680,450 L720,450 L720,450 L760,450 L760,450 L800,450 L800,450 L840,450 L840,450 L880,450 L880,450 L920,450 L920,410 L960,410 L960,410 L1000,410 L1000,370 L1040,370 L1040,370 L1080,370 L1080,370 L1120,370 L1120,410 L1160,410 L1160,410 L1200,410 L1200,410 L1240,410 L1240,410 L1280,410 L1280,410 L1320,410 L1320,410 L1360,410 L1360,410 L1400,410 L1400,410 L1440,410 L1440,410 L1480,410 L1480,410 L1520,410 L1520,410 L1560,410 L1560,410 L1600,410 L1600,410 L1640,410 L1640,520 Z" fill="#1b5a3a"/><g fill="#164a30"><rect x="88" y="426" width="15" height="24"/><rect x="88" y="402" width="15" height="24"/><rect x="50" y="381" width="90" height="27"/><rect x="50" y="354" width="90" height="27"/><rect x="65" y="327" width="60" height="27"/><rect x="80" y="300" width="30" height="27"/><rect x="408" y="386" width="15" height="24"/><rect x="408" y="362" width="15" height="24"/><rect x="370" y="341" width="90" height="27"/><rect x="370" y="314" width="90" height="27"/><rect x="385" y="287" width="60" height="27"/><rect x="400" y="260" width="30" height="27"/><rect x="568" y="426" width="15" height="24"/><rect x="568" y="402" width="15" height="24"/><rect x="568" y="378" width="15" height="24"/><rect x="530" y="357" width="90" height="27"/><rect x="530" y="330" width="90" height="27"/><rect x="545" y="303" width="60" height="27"/><rect x="560" y="276" width="30" height="27"/><rect x="888" y="426" width="15" height="24"/><rect x="888" y="402" width="15" height="24"/><rect x="888" y="378" width="15" height="24"/><rect x="850" y="357" width="90" height="27"/><rect x="850" y="330" width="90" height="27"/><rect x="865" y="303" width="60" height="27"/><rect x="880" y="276" width="30" height="27"/><rect x="1208" y="386" width="15" height="24"/><rect x="1208" y="362" width="15" height="24"/><rect x="1208" y="338" width="15" height="24"/><rect x="1170" y="317" width="90" height="27"/><rect x="1170" y="290" width="90" height="27"/><rect x="1185" y="263" width="60" height="27"/><rect x="1200" y="236" width="30" height="27"/><rect x="1368" y="386" width="15" height="24"/><rect x="1368" y="362" width="15" height="24"/><rect x="1368" y="338" width="15" height="24"/><rect x="1330" y="317" width="90" height="27"/><rect x="1330" y="290" width="90" height="27"/><rect x="1345" y="263" width="60" height="27"/><rect x="1360" y="236" width="30" height="27"/><rect x="1528" y="386" width="15" height="24"/><rect x="1528" y="362" width="15" height="24"/><rect x="1528" y="338" width="15" height="24"/><rect x="1490" y="317" width="90" height="27"/><rect x="1490" y="290" width="90" height="27"/><rect x="1505" y="263" width="60" height="27"/><rect x="1520" y="236" width="30" height="27"/></g></g>
+  <g class="layer" data-speed="0.22"><path d="M0,520 L0,440 L0,440 L40,440 L40,440 L80,440 L80,440 L120,440 L120,470 L160,470 L160,470 L200,470 L200,470 L240,470 L240,470 L280,470 L280,470 L320,470 L320,470 L360,470 L360,470 L400,470 L400,470 L440,470 L440,470 L480,470 L480,470 L520,470 L520,470 L560,470 L560,470 L600,470 L600,430 L640,430 L640,430 L680,430 L680,390 L720,390 L720,350 L760,350 L760,350 L800,350 L800,350 L840,350 L840,390 L880,390 L880,390 L920,390 L920,430 L960,430 L960,390 L1000,390 L1000,390 L1040,390 L1040,390 L1080,390 L1080,430 L1120,430 L1120,430 L1160,430 L1160,430 L1200,430 L1200,430 L1240,430 L1240,390 L1280,390 L1280,350 L1320,350 L1320,330 L1360,330 L1360,330 L1400,330 L1400,330 L1440,330 L1440,330 L1480,330 L1480,330 L1520,330 L1520,330 L1560,330 L1560,330 L1600,330 L1600,330 L1640,330 L1640,520 Z" fill="#0f3a25"/><g fill="#0c3020"><rect x="50" y="408" width="20" height="32"/><rect x="50" y="376" width="20" height="32"/><rect x="50" y="344" width="20" height="32"/><rect x="0" y="316" width="120" height="36"/><rect x="0" y="280" width="120" height="36"/><rect x="20" y="244" width="80" height="36"/><rect x="40" y="208" width="40" height="36"/><rect x="330" y="438" width="20" height="32"/><rect x="330" y="406" width="20" height="32"/><rect x="330" y="374" width="20" height="32"/><rect x="280" y="346" width="120" height="36"/><rect x="280" y="310" width="120" height="36"/><rect x="300" y="274" width="80" height="36"/><rect x="320" y="238" width="40" height="36"/><rect x="450" y="438" width="20" height="32"/><rect x="450" y="406" width="20" height="32"/><rect x="450" y="374" width="20" height="32"/><rect x="400" y="346" width="120" height="36"/><rect x="400" y="310" width="120" height="36"/><rect x="420" y="274" width="80" height="36"/><rect x="440" y="238" width="40" height="36"/><rect x="570" y="438" width="20" height="32"/><rect x="570" y="406" width="20" height="32"/><rect x="520" y="378" width="120" height="36"/><rect x="520" y="342" width="120" height="36"/><rect x="540" y="306" width="80" height="36"/><rect x="560" y="270" width="40" height="36"/><rect x="690" y="358" width="20" height="32"/><rect x="690" y="326" width="20" height="32"/><rect x="690" y="294" width="20" height="32"/><rect x="640" y="266" width="120" height="36"/><rect x="640" y="230" width="120" height="36"/><rect x="660" y="194" width="80" height="36"/><rect x="680" y="158" width="40" height="36"/><rect x="850" y="358" width="20" height="32"/><rect x="850" y="326" width="20" height="32"/><rect x="800" y="298" width="120" height="36"/><rect x="800" y="262" width="120" height="36"/><rect x="820" y="226" width="80" height="36"/><rect x="840" y="190" width="40" height="36"/><rect x="1130" y="398" width="20" height="32"/><rect x="1130" y="366" width="20" height="32"/><rect x="1080" y="338" width="120" height="36"/><rect x="1080" y="302" width="120" height="36"/><rect x="1100" y="266" width="80" height="36"/><rect x="1120" y="230" width="40" height="36"/><rect x="1290" y="318" width="20" height="32"/><rect x="1290" y="286" width="20" height="32"/><rect x="1240" y="258" width="120" height="36"/><rect x="1240" y="222" width="120" height="36"/><rect x="1260" y="186" width="80" height="36"/><rect x="1280" y="150" width="40" height="36"/></g></g>
+  <g class="layer" data-speed="0.38"><path d="M0,520 L0,500 L0,500 L40,500 L40,500 L80,500 L80,460 L120,460 L120,460 L160,460 L160,460 L200,460 L200,460 L240,460 L240,500 L280,500 L280,460 L320,460 L320,500 L360,500 L360,500 L400,500 L400,460 L440,460 L440,460 L480,460 L480,460 L520,460 L520,460 L560,460 L560,460 L600,460 L600,460 L640,460 L640,460 L680,460 L680,460 L720,460 L720,460 L760,460 L760,460 L800,460 L800,460 L840,460 L840,460 L880,460 L880,460 L920,460 L920,500 L960,500 L960,500 L1000,500 L1000,460 L1040,460 L1040,460 L1080,460 L1080,460 L1120,460 L1120,460 L1160,460 L1160,500 L1200,500 L1200,460 L1240,460 L1240,440 L1280,440 L1280,480 L1320,480 L1320,480 L1360,480 L1360,480 L1400,480 L1400,480 L1440,480 L1440,480 L1480,480 L1480,480 L1520,480 L1520,480 L1560,480 L1560,480 L1600,480 L1600,480 L1640,480 L1640,520 Z" fill="#08201a"/></g>
+  <path d="M0,520 L0,506 L1600,506 L1600,520 Z" fill="#07100d"/>
+</svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="status-pill js-status">
+            <span class="status-dot"></span>
+            <span class="js-status-text">Checking server…</span>
+          </span>
+          <h1><span>A world worth</span> <span>coming back to.</span></h1>
+          <p>Fragrant MC is a semi-vanilla survival server for Java and Bedrock players. Build, explore, join events, or just spend time with friends.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary js-copy-ip" type="button">Copy IP &amp; play</button>
+            <a class="btn btn-ghost" href="#/howto">How to play</a>
+            <a class="btn btn-discord" data-discord href="#" target="_blank" rel="noopener">Join Discord</a>
+          </div>
+        </div>
+
+        <aside class="card join" aria-label="Connect to Fragrant MC">
+          <div class="join-tabs" role="tablist" aria-label="Choose your edition">
+            <button class="join-tab" role="tab" id="tab-java" aria-selected="true" aria-controls="panel-java" type="button">Java Edition</button>
+            <button class="join-tab" role="tab" id="tab-bedrock" aria-selected="false" aria-controls="panel-bedrock" tabindex="-1" type="button">Bedrock Edition</button>
+          </div>
+          <div class="join-body" id="panel-java" role="tabpanel" aria-labelledby="tab-java">
+            <p>On PC: Multiplayer, Add Server, then paste the address. No port needed.</p>
+            <div class="connect-row"><span>Address</span><code data-fill="serverAddress"></code><button class="btn btn-ghost btn-sm js-copy-ip" type="button">Copy</button></div>
+          </div>
+          <div class="join-body" id="panel-bedrock" role="tabpanel" aria-labelledby="tab-bedrock" hidden>
+            <p>Mobile, console or Windows: Play, Servers, Add Server, then enter the address and port.</p>
+            <div class="connect-row"><span>Address</span><code data-fill="bedrockAddress"></code><button class="btn btn-ghost btn-sm js-copy-ip" type="button">Copy</button></div>
+            <div class="connect-row"><span>Port</span><code data-fill="bedrockPort"></code><button class="btn btn-ghost btn-sm" type="button" id="copy-port" data-copy="" data-copy-msg="Bedrock port copied!">Copy</button></div>
+          </div>
+          <div class="join-foot">
+            <span>Players online: <strong data-online>—</strong></span>
+            <a href="#/online">See who's on</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= LIFE ON THE SERVER ======================= -->
+    <section class="section container" style="padding-top:90px">
+      <div class="life">
+        <div class="life-intro">
+          <h2>Settle in for the long run.</h2>
+          <p>No rush and no pressure. Find a spot you love, build something that lasts, and let the world grow with you.</p>
+        </div>
+        <div class="life-list">
+          <article class="life-item"><h3>Semi-vanilla survival</h3><p>The Minecraft you know, with quality-of-life additions that make every session smoother.</p></article>
+          <article class="life-item"><h3>Player economy</h3><p>Trade, earn and save with shops, an auction house and player warps.</p></article>
+          <article class="life-item"><h3>Skills and jobs</h3><p>Level up skills, take on jobs and work toward ranks you earn by playing.</p></article>
+          <article class="life-item"><h3>Room to explore</h3><p>Type <code>/rtp</code> to head into the wild and find the right place to settle.</p></article>
+          <article class="life-item"><h3>Land claims</h3><p>Protect your builds and trust friends to share your land.</p></article>
+          <article class="life-item"><h3>Events and rankings</h3><p>Join community events and see who leads on the <a href="#/leaderboards" style="color:var(--mint);text-decoration:underline">leaderboards</a>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TOP PLAYERS ======================= -->
+    <section class="section section-tight container">
+      <div class="section-title">
+        <h2>Top players</h2>
+        <a href="#/leaderboards">See full leaderboards</a>
+      </div>
+      <div class="champs js-champs"></div>
+    </section>
+
+    <!-- ======================= COMMUNITY ======================= -->
+    <section class="section container">
+      <div class="card community">
+        <img src="assets/images/mascot-small.png" alt="Fragrant MC emblem">
+        <div>
+          <h2>Come say hi.</h2>
+          <p>Our community is friendly and always happy to help new players. Join the Discord, vote for daily rewards, or check the store.</p>
+          <div class="hero-actions">
+            <a class="btn btn-discord" data-discord href="#" target="_blank" rel="noopener">Join Discord</a>
+            <a class="btn btn-ghost" href="#/vote">Vote for us</a>
+            <a class="btn btn-ghost" href="#/store">Visit the store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    </div>
+    <div class="view" data-view="howto" data-title="How to Play · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">New here?</div>
+      <h1>How to Play</h1>
+      <p>Join FRAGRANT MC in under a minute. Pick your edition and follow the steps.</p>
+    </section>
+
+    <section class="section container">
+      <!-- Quick connect -->
+      <div class="connect-grid" style="max-width:980px;margin:0 auto 34px">
+        <article class="card connect-card">
+          <h3>Java Edition <span class="edition-badge">PC</span></h3>
+          <p>Just the server address. No port needed.</p>
+          <div class="connect-row"><span>Address</span><code data-fill="serverAddress"></code><button class="btn btn-ghost btn-sm js-copy-ip" type="button">Copy</button></div>
+        </article>
+        <article class="card connect-card">
+          <h3>Bedrock Edition <span class="edition-badge">Mobile · Console · Win 10/11</span></h3>
+          <p>Same address, plus the Bedrock port.</p>
+          <div class="connect-row"><span>Address</span><code data-fill="bedrockAddress"></code><button class="btn btn-ghost btn-sm" type="button" data-copy-addr>Copy</button></div>
+          <div class="connect-row"><span>Port</span><code data-fill="bedrockPort"></code><button class="btn btn-ghost btn-sm" type="button" data-copy-port>Copy</button></div>
+        </article>
+      </div>
+
+      <!-- Edition tabs -->
+      <div class="edition-tabs" role="tablist" aria-label="Choose your edition">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-ed="java">☕ Java Edition</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-ed="bedrock">🪨 Bedrock Edition</button>
+      </div>
+
+      <!-- Steps (edit them in assets/js/config.js → howToPlay) -->
+      <div class="steps" id="steps" aria-live="polite"></div>
+
+      <div class="card tips">
+        <h3 style="margin:0 0 10px">Once you're in</h3>
+        <ul>
+          <li>Type <code>/rules</code> and give them a quick read.</li>
+          <li>Use <code>/rtp</code> to head into the wild and find a place to settle.</li>
+          <li>Protect your builds with land claims and <code>/trust</code> friends. See <code>/claims</code>.</li>
+          <li><a href="#/vote" style="color:var(--accent-2);text-decoration:underline">Vote daily</a> for keys and rewards, and check the <a href="#/leaderboards" style="color:var(--accent-2);text-decoration:underline">leaderboards</a>.</li>
+          <li>Stuck? Use <code>/needstaff</code> or ask on <a data-discord href="#" target="_blank" rel="noopener" style="color:var(--accent-2);text-decoration:underline">Discord</a>.</li>
+        </ul>
+      </div>
+    </section>
+  
+    </div>
+    <div class="view" data-view="vote" data-title="Vote · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">Support the server</div>
+      <h1>Vote for FRAGRANT MC</h1>
+      <p>Voting helps new players find us. Vote on every site daily to earn rewards in game.</p>
+    </section>
+
+    <section class="section container">
+      <!-- Vote sites are listed in assets/js/config.js -->
+      <div class="grid grid-5" id="vote-list"></div>
+
+      <div class="card" style="margin-top:20px;text-align:center">
+        <h3 style="margin:0 0 6px">How voting works</h3>
+        <p class="muted" style="margin:0">Enter your exact Minecraft username on each site. Rewards are delivered when you are online. Bedrock players may need a dot (.) before their name.</p>
+      </div>
+    </section>
+  
+    </div>
+    <div class="view" data-view="online" data-title="Who's Online · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">Live server status</div>
+      <h1>Who's online?</h1>
+      <p>See the current player count and who's exploring FRAGRANT MC right now.</p>
+    </section>
+
+    <section class="section container">
+      <div class="online-layout">
+        <article class="card online-panel">
+          <div class="online-topline">
+            <h2 style="margin:0">Server status</h2>
+            <span class="online-status checking" id="server-status" role="status" aria-live="polite">
+              <span class="online-dot" aria-hidden="true"></span>
+              <span id="server-status-text">Checking server…</span>
+            </span>
+          </div>
+
+          <div class="online-count" id="online-count">— / —</div>
+          <p class="muted online-caption">Players online</p>
+
+          <div class="players" id="players" aria-live="polite">
+            <span class="muted">Loading player list…</span>
+          </div>
+
+          <p class="muted online-note" id="last-checked">Last checked: not yet</p>
+          <p class="muted online-note" style="margin-top:4px">Updates automatically every 30 seconds.</p>
+
+          <div class="online-actions">
+            <button class="btn btn-primary" type="button" id="refresh">Refresh status ↻</button>
+          </div>
+        </article>
+
+        <aside class="card online-panel">
+          <h2 class="connection-title">Connection details</h2>
+          <div class="connection-row">
+            <span class="muted">Server address</span>
+            <strong id="server-address">—</strong>
+          </div>
+          <div class="connection-row">
+            <span class="muted">Bedrock port</span>
+            <strong id="bedrock-port">—</strong>
+          </div>
+          <p class="muted connection-help">Use the server address above to connect. Java players can use the configured server address; Bedrock players should also enter the Bedrock port. <a href="#/howto" style="color:var(--accent-2);text-decoration:underline">Step-by-step guide</a></p>
+          <button class="btn btn-ghost" type="button" id="copy-address" style="width:100%;margin-top:14px">Copy server address</button>
+        </aside>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 6px">About live player names</h3>
+        <p class="muted" style="margin:0">Player names are shown only when the server status service receives the player list. If the server is online but no names appear, the server may not be sharing that list at the moment.</p>
+      </div>
+    </section>
+  
+    </div>
+    <div class="view" data-view="leaderboards" data-title="Leaderboards · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">Hall of fame</div>
+      <h1>Leaderboards</h1>
+      <p>The top players of FRAGRANT MC. Climb the ranks and claim the crown.</p>
+    </section>
+
+    <section class="section container">
+      <div class="demo-banner" id="demo-banner" hidden>
+        Showing <strong>Fragrant MC</strong> Aspiring Players. Be One Of Them!
+      </div>
+
+      <div class="champs js-champs"></div>
+
+      <div class="lb-tabs" id="lb-tabs" role="tablist" aria-label="Leaderboard category"></div>
+      <div class="card lb-table" id="lb-table" aria-live="polite"></div>
+      <p class="lb-meta" id="lb-meta"></p>
+    </section>
+  
+    </div>
+    <div class="view" data-view="commands" data-title="Commands · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">Survival handbook</div>
+      <h1>Player Commands</h1>
+      <p>Find useful commands for exploring, trading, protecting your builds and playing on FRAGRANT MC.</p>
+    </section>
+
+    <section class="section container">
+      <div class="commands-toolbar">
+        <input id="command-search" type="search" placeholder="Search commands..." aria-label="Search commands">
+        <select id="command-filter" aria-label="Filter commands by category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="commands-meta">
+        <span id="command-count" aria-live="polite">Loading commands...</span>
+        <span>Some commands may require permissions or may depend on plugin availability.</span>
+      </div>
+
+      <div class="commands-grid" id="commands-list"></div>
+      <p class="muted" id="no-commands" hidden>No commands match your search.</p>
+    </section>
+  
+    </div>
+    <div class="view" data-view="staff" data-title="Meet the Staff · FRAGRANT MC" hidden>
+
+    <section class="st-wrap container" aria-labelledby="st-title">
+      <div class="st-top">
+        <div class="st-hero">
+          <span class="st-hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/></svg>
+          </span>
+          <h1 id="st-title">Meet the Staff</h1>
+          <p id="st-lead"></p>
+        </div>
+        <div class="st-side">
+          <div class="st-stat">
+            <small><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.2 3.2 0 010 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></svg> Team members</small>
+            <b id="st-count">0</b>
+            <span>Keeping the server running</span>
+          </div>
+          <div class="st-stat">
+            <small><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> Roles</small>
+            <b id="st-roles">0</b>
+            <span id="st-roles-sub"></span>
+          </div>
+          <div class="st-help">
+            <div>
+              <strong><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg> Need help?</strong>
+              <p>Open a ticket or ask in the FRAGRANT MC Discord and a staff member will help you. In game, use <code>/needstaff</code>.</p>
+            </div>
+            <a class="btn btn-discord btn-sm" data-discord href="#" target="_blank" rel="noopener">Join Discord</a>
+          </div>
+        </div>
+      </div>
+      <div id="staff-list" class="st-grid" aria-live="polite"></div>
+    </section>
+
+    </div>
+    <div class="view" data-view="rules" data-title="Rules · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">Play fair</div>
+      <h1>Server Rules</h1>
+      <p>By joining FRAGRANT MC you agree to follow these rules. Staff have the final say.</p>
+    </section>
+
+    <section class="section container">
+      <div class="rules">
+        <article class="card">
+          <h2>💬 General &amp; Chat</h2>
+          <ol>
+            <li>Be respectful to all players and staff.</li>
+            <li>No spamming, excessive caps or flooding the chat.</li>
+            <li>No hate speech, harassment or discrimination.</li>
+            <li>No advertising other servers or websites.</li>
+            <li>Keep chat in a language everyone can follow in public channels.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>⚔️ Gameplay</h2>
+          <ol>
+            <li>No hacked clients, x-ray, or unfair mods.</li>
+            <li>No exploiting bugs or glitches. Report them to staff instead.</li>
+            <li>No duping items.</li>
+            <li>No AFK farming that bypasses server limits.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>🏠 Building &amp; Claims</h2>
+          <ol>
+            <li>No griefing or stealing, claimed or unclaimed.</li>
+            <li>No inappropriate builds or signs.</li>
+            <li>Do not build too close to another player's claim without permission.</li>
+            <li>Large lag machines are not allowed.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>🛒 Store &amp; Trading</h2>
+          <ol>
+            <li>No scamming in trades.</li>
+            <li>No selling in-game items for real money outside the official store.</li>
+            <li>Store purchases are handled through Discord tickets only.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>⚖️ Punishments</h2>
+          <ol>
+            <li>Breaking rules may lead to a warning, mute, kick or ban.</li>
+            <li>Punishment depends on how serious the offense is.</li>
+            <li>Appeals can be made through a Discord ticket.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  
+    </div>
+    <div class="view" data-view="faq" data-title="FAQ · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <div class="eyebrow">Got questions?</div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Can't find your answer? Ask us on Discord.</p>
+    </section>
+
+    <section class="section container">
+      <div class="faq">
+        <details>
+          <summary>What is the server IP?</summary>
+          <p>Java: <strong data-fill="serverAddress"></strong><br>Bedrock: <strong data-fill="serverAddress"></strong> · Port <strong data-fill="bedrockPort"></strong></p>
+        </details>
+        <details>
+          <summary>Which Minecraft versions can join?</summary>
+          <p>Both Java and Bedrock players can join. Use the latest version of the game for the best experience.</p>
+        </details>
+        <details>
+          <summary>Is the server free to play?</summary>
+          <p>Yes. Everything needed to play is free. Store items are optional and help keep the server running.</p>
+        </details>
+        <details>
+          <summary>How do I buy from the store?</summary>
+          <p>Log in with your Minecraft username on the store page, add items to your bag, then click checkout. Your order is copied and Discord opens. Open a ticket, paste your order, and staff will give payment instructions.</p>
+        </details>
+        <details>
+          <summary>How long does delivery take?</summary>
+          <p>Orders are delivered after staff confirm your payment in your Discord ticket.</p>
+        </details>
+        <details>
+          <summary>How do I protect my base?</summary>
+          <p>Claim your land and use /trust to let friends build with you. Use /claims for help.</p>
+        </details>
+        <details>
+          <summary>How do I report a player or a bug?</summary>
+          <p>Use /needstaff in game, or open a ticket in our Discord.</p>
+        </details>
+        <details>
+          <summary>I was banned. Can I appeal?</summary>
+          <p>Yes. Open a ticket in our Discord and explain what happened.</p>
+        </details>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <a class="btn btn-discord" data-discord href="#" target="_blank" rel="noopener">Ask on Discord</a>
+      </div>
+    </section>
+  
+    </div>
+    <div class="view" data-view="store" data-title="Store · FRAGRANT MC" hidden>
+
+    <section class="page-head container">
+      <img src="assets/images/store-logo.png" alt="" style="width:120px;height:120px;object-fit:contain;margin:0 auto 10px">
+      <h1>FRAGRANT MC Store</h1>
+      <p>Support the server and get cool perks. Payment and delivery are handled through a Discord ticket.</p>
+    </section>
+
+    <section class="section container">
+      <div class="store-layout">
+        <!-- Products (edit them in assets/js/config.js) -->
+        <div>
+          <div class="tabs" id="tabs"></div>
+          <div class="grid grid-3" id="products"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <a class="card btn-discord" data-discord href="#" target="_blank" rel="noopener" style="display:block;background:var(--discord);border-color:transparent;color:#fff">
+            <strong>Discord</strong><br><small>Join the community</small>
+          </a>
+          <div class="card" id="login-box"></div>
+          <div class="card">
+            <div class="bag-head">
+              <h3>Transaction Bag</h3>
+              <span class="bag-count" id="bag-count">0</span>
+            </div>
+            <div class="bag-items" id="bag-items"></div>
+            <div class="bag-total" id="bag-total" hidden><span>Total</span><span id="bag-total-value"></span></div>
+            <button class="btn btn-primary btn-block" type="button" id="checkout" hidden>Checkout on Discord</button>
+          </div>
+          <div class="card">
+            <h3>Need Help?</h3>
+            <p>Join the FRAGRANT MC Discord for payment and delivery support.</p>
+            <a class="btn btn-discord btn-block" data-discord href="#" target="_blank" rel="noopener">Join Discord</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Server picker (only shows if you list more than one server in config.js) -->
+    <div class="modal" id="server-modal">
+      <div class="card modal-box">
+        <h3>Which server is this for?</h3>
+        <div class="server-options" id="server-options"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="modal-cancel">Cancel</button>
+          <button class="btn btn-primary btn-sm" type="button" id="modal-add">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/leaderboards.js"></script>
+  <script src="assets/js/staff.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/audio.js"></script>
+</body>
+</html>
