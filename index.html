@@ -250,15 +250,24 @@
 
         <aside class="card online-panel">
           <h2 class="connection-title">Connection details</h2>
+
           <div class="connection-row">
             <span class="muted">Server address</span>
             <strong id="server-address">—</strong>
           </div>
+
           <div class="connection-row">
             <span class="muted">Bedrock port</span>
             <strong id="bedrock-port">—</strong>
           </div>
+
+          <div class="connection-row">
+            <span class="muted">Your ping</span>
+            <strong data-ping>Measuring…</strong>
+          </div>
+
           <p class="muted connection-help">Use the server address above to connect. Java players can use the configured server address; Bedrock players should also enter the Bedrock port. <a href="#/howto" style="color:var(--accent-2);text-decoration:underline">Step-by-step guide</a></p>
+
           <button class="btn btn-ghost" type="button" id="copy-address" style="width:100%;margin-top:14px">Copy server address</button>
         </aside>
       </div>
@@ -515,6 +524,7 @@
   </main>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/ping.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/leaderboards.js"></script>
   <script src="assets/js/staff.js"></script>
