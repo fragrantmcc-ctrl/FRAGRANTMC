@@ -11,6 +11,7 @@ const CONFIG = {
   javaPort: 25697,        // hidden from players; only used to check who is online
   bedrockPort: 19164,     // shown to players
   discordUrl: 'https://discord.gg/ZkBN6f4KQY',
+  pingUrl: 'https://dark-term-8763.mharjobalmes5.workers.dev/',
   currency: '₱',
 
   /* ---------- Entry gate ----------

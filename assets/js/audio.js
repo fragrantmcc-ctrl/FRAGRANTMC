@@ -143,19 +143,27 @@
     <section class="mp-panel" id="mp-panel" aria-label="Background music">
       <header class="mp-head">
         <span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="mp-titles"><strong>Music</strong><small id="mp-track">—</small></div>
+        <div class="mp-titles">
+          <strong>Music</strong>
+          <small id="mp-track">—</small>
+        </div>
         <button class="mp-hide" id="mp-hide" type="button" aria-label="Hide music panel" title="Hide">–</button>
       </header>
+
       <div class="mp-log" id="mp-log" role="log" aria-live="polite"></div>
+
       <div class="mp-cmds">
         <button type="button" data-cmd="playsound"><code>/playsound</code><span>Play</span></button>
         <button type="button" data-cmd="stop sound"><code>/stop sound</code><span>Stop</span></button>
+        <button type="button" data-cmd="ping" style="grid-column:1 / -1"><code>/ping</code><span>Check your ping</span></button>
       </div>
+
       <form class="mp-form" id="mp-form" autocomplete="off">
         <span aria-hidden="true">&gt;</span>
-        <input id="mp-in" type="text" maxlength="40" spellcheck="false" placeholder="/playsound  or  /stop sound" aria-label="Type a music command">
+        <input id="mp-in" type="text" maxlength="40" spellcheck="false" placeholder="/playsound  /stop sound  /ping" aria-label="Type a music command">
         <button type="submit" aria-label="Send command">↵</button>
       </form>
+
       <div class="mp-foot">
         <label>Vol <input id="mp-vol" type="range" min="0" max="100" aria-label="Music volume"></label>
         <button type="button" id="mp-sfx" aria-pressed="true">SFX on</button>
@@ -245,12 +253,25 @@
     } else if (/^volume \d{1,3}$/.test(cmd)) {
       prefs.vol = Math.min(100, Number(cmd.split(' ')[1])) / 100;
       applyVolume(); local.set('fm-music-prefs', prefs); say('Volume set to ' + Math.round(prefs.vol * 100) + '%.');
+    } else if (cmd === 'ping') {
+      if (typeof window.getPing !== 'function') { say('Ping is not set up.', 'warn'); return; }
+      say('Measuring ping…');
+      const pending = log.lastChild;
+      window.getPing().then(ms => {
+        pending.textContent = 'Your ping: ' + ms + ' ms';
+        pending.className = 'mp-line ok';
+        if (window.pingColor) pending.style.color = window.pingColor(ms);
+      }).catch(() => {
+        pending.textContent = 'Ping unavailable. Try again later.';
+        pending.className = 'mp-line warn';
+      });
     } else if (cmd === 'help' || cmd === '?') {
       say('/playsound  – play the music');
       say('/stop sound  – stop the music');
+      say('/ping  – check your ping');
       say('/volume <0-100>  – change the volume' + (tracks.length > 1 ? '   /next  – next song' : ''));
     } else {
-      say('Unknown command. Try /playsound or /stop sound.', 'warn');
+      say('Unknown command. Try /playsound, /stop sound or /ping.', 'warn');
     }
   }
 
