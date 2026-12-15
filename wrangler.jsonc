@@ -1,0 +1,17 @@
+{
+  "name": "fragrantmc",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "PUT_YOUR_DATABASE_NAME_HERE",
+      "database_id": "PUT_YOUR_DATABASE_ID_HERE"
+    }
+  ]
+}
