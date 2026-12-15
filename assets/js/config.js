@@ -59,7 +59,6 @@ const CONFIG = {
   staff: [
     { name: 'GengGinerr', ranks: ['OWNER', 'DEVELOPER'], motd: 'Building a world worth coming back to.', status: 'idle' },
     { name: 'Krimmmmm',   ranks: ['MODERATOR'],          motd: 'One warning is a courtesy. The second is a consequence.' },
-    { name: 'SnowFroste', ranks: ['HELPER'],             motd: 'Ruthlessness is mercy upon ourselves.' },
     { name: '.galvsteel', ranks: ['STAFF'], motd: 'Here to keep things fair, friendly, and fun.' },
     { name: 'santosdavid0516', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
   ],
@@ -158,7 +157,7 @@ const CONFIG = {
     { id: 'cos8', category: 'keys', name: 'GALAXIAL KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-08.png' },
     { id: 'cos8', category: 'keys', name: 'GALAXIAL KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-08.png' },
     { id: 'cos9',  category: 'keys', name: 'MARIPOSA KEY',  price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-09.png' },
-    { id: 'cos10', category: 'keys', name: 'LUXENTURA KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-10.png' },
-    { id: 'cos11', category: 'keys', name: 'MOONVEIL KEY',  price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-11.png' }
+    { id: 'cos10', category: 'keys', name: 'MOONVEIL KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-10.png' },
+    { id: 'cos11', category: 'keys', name: 'LUXENTURA KEY',  price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-11.png' }
   ]
 };

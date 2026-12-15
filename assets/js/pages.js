@@ -47,7 +47,7 @@
     }
   })();
 
-   /* ======================= HOW TO PLAY ======================= */
+  /* ======================= HOW TO PLAY ======================= */
   (() => {
     const box = $('steps');
     /* {ip} = Bedrock address on the Bedrock tab, main address on Java */
@@ -61,6 +61,7 @@
       { title: 'Open Servers',         text: 'After pressing Play, click the <b>Servers</b> tab.',                                 image: 'assets/images/howto/bedrock-2.png' },
       { title: 'Add Server',           text: 'Next, click <b>Add Server</b>.',                                                     image: 'assets/images/howto/bedrock-3.png' },
       { title: 'Enter server details', text: 'Server Name: anything you like. Server Address: <b>{ip}</b>. Port: <b>{port}</b>.', image: 'assets/images/howto/bedrock-4.png' },
+      { title: 'Click Add &amp; Play', text: 'Click <b>Add &amp; Play</b>.',                                                       image: 'assets/images/howto/bedrock-5.png' }
     ];
 
     /* Closing slot after the last step (not numbered). Edit title / text / image here. */
@@ -107,6 +108,7 @@
     /* #/howto/bedrock opens the Bedrock tab */
     pick(edTabs.find(t => t.dataset.ed === (/\/bedrock$/i.test(location.hash) ? 'bedrock' : 'java')));
   })();
+
   /* ======================= VOTE ======================= */
   $('vote-list').innerHTML = C.voteSites.map((v, i) => `
     <article class="card vote-card">

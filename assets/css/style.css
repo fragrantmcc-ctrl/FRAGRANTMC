@@ -810,3 +810,135 @@ body.gated { overflow: hidden; }
     @media (max-width: 760px) {
       .online-layout { grid-template-columns: 1fr; }
     }
+
+    /* ---------- About page ---------- */
+.about { max-width: 980px; margin: 0 auto; display: grid; gap: 34px; }
+
+.about-label {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 14px; font-family: var(--font); font-size: .78rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.about-label::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.about-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 1.02rem; }
+.about-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.about-card code { padding: 1px 7px; border-radius: 6px; background: var(--card-2); color: var(--mint); font-size: .88em; }
+.about-card a, .about-community a:not(.btn) { color: var(--accent-2); text-decoration: underline; }
+
+.about-ico {
+  display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px;
+  border-radius: 9px; background: var(--card-2); border: 1px solid var(--line-strong); font-size: 1rem;
+}
+
+.about-community { border-color: var(--line-strong); }
+.about-community h3 { margin: 0 0 14px; font-size: 1.2rem; }
+.about-community-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; align-items: center; }
+.about-community-grid strong { font-size: .92rem; }
+.about-community-grid p { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+
+@media (max-width: 860px) {
+  .about-grid, .about-community-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   Floating pill navbar (desktop, 1161px and wider)
+   ========================================================= */
+@media (min-width: 1161px) {
+  .header { padding-top: 10px; }
+  .header.scrolled,
+  .header.compact {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+
+  /* the rounded bar */
+  .nav {
+    position: relative;               /* keeps the MENU pill centred on the bar */
+    height: 60px;
+    padding: 0 14px 0 16px;
+    gap: 14px;
+    border: 1px solid rgba(124, 255, 178, .28);
+    border-radius: 999px;
+    background: rgba(18, 30, 24, .78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .35);
+  }
+
+  /* logo only, no server name */
+  .brand span { display: none; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; }
+
+  /* equal-width sides so the links sit exactly in the centre */
+  .brand, .nav-right { flex: 1 1 0; min-width: 0; }
+  .nav-right { justify-content: flex-end; }
+  .nav-right .btn { border-radius: 999px; }
+  .nav-links { flex: 0 0 auto; gap: 2px; }
+
+  /* links and the filled active pill */
+  .nav-links a { padding: 8px 12px; border-radius: 999px; font-weight: 700; color: rgba(234, 245, 238, .72); }
+  .nav-links a:hover { color: var(--text); background: rgba(124, 255, 178, .07); }
+  .nav-links a.active { color: #fff; background: rgba(124, 255, 178, .16); }
+  .nav-links a.active::after { display: none; }
+
+  /* dropdown opens just under the bar */
+  .menu-panel { top: calc(100% + 10px); }
+}
+
+/* 10 links: tighten between 1161px and 1360px */
+@media (min-width: 1161px) and (max-width: 1360px) {
+  .nav { gap: 8px; }
+  .nav-links a { padding: 8px 8px; font-size: .84rem; }
+}
+
+/* =========================================================
+   Navbar bar itself shrinks into the MENU pill (desktop)
+   ========================================================= */
+@media (min-width: 1161px) {
+  .nav {
+    transition:
+      width .5s cubic-bezier(.2, .8, .2, 1),
+      padding .5s cubic-bezier(.2, .8, .2, 1),
+      height .4s ease,
+      background .3s ease,
+      box-shadow .3s ease;
+  }
+
+  /* logo and Store button fade out as the bar shrinks */
+  .brand, .nav-right { transition: opacity .25s ease; }
+
+  .header.compact .nav {
+    width: 190px;
+    height: 52px;
+    padding: 0;
+    background: rgba(14, 29, 22, .92);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  }
+  .header.compact .brand,
+  .header.compact .nav-right {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* the bar is now the pill, so the MENU button sits flat inside it */
+  .header.compact .menu-pill {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 999px;
+  }
+  .header.compact .menu-pill:hover { background: rgba(124, 255, 178, .08); }
+
+  /* dropdown opens under the small pill */
+  .header.compact .menu-panel { top: calc(100% + 10px); }
+}

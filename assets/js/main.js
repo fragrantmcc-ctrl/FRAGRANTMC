@@ -13,6 +13,7 @@
   /* ---------- Menu items ---------- */
   const NAV = [
     ['home', 'Home', '#/'],
+    ['about', 'About', '#/about'],
     ['howto', 'How to Play', '#/howto'],
     ['vote', 'Vote', '#/vote'],
     ['online', 'Online', '#/online'],
@@ -37,6 +38,7 @@
         <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
         <div class="nav-links" id="nav-links">
           ${NAV.map(([id, label, href]) => `<a href="${href}" data-route="${id}">${label}</a>`).join('')}
+          <a href="/feedback.html">Feedback</a>
           <a href="#/store" data-route="store" style="display:none" data-mobile-store>Store</a>
         </div>
         <button class="menu-pill" id="menu-pill" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu">
@@ -48,6 +50,7 @@
         <div class="menu-panel" id="menu-panel" role="navigation" aria-label="Menu">
           ${[...NAV, ['store', '🛒 Store', '#/store']].map(([id, label, href], i) =>
             `<a href="${href}" style="--i:${i}" data-route="${id}">${label}</a>`).join('')}
+          <a href="/feedback.html" style="--i:${NAV.length + 1}">Feedback</a>
         </div>
       </nav>
     </header>`);
@@ -226,9 +229,10 @@
   const pill = document.getElementById('menu-pill');
   const panel = document.getElementById('menu-panel');
   const wide = window.matchMedia('(min-width: 1161px)');
-  const SHOW_AFTER = 90;          // px from the top before the navbar may collapse
-  const STEP = 6;                 // ignore tiny scroll jitters
-  let lastY = window.scrollY, ticking = false;
+  const SHOW_AFTER = 260;         // px from the top before the navbar may collapse
+  const DOWN_DIST = 140;          // px you must scroll DOWN (in one go) before it compresses
+  const UP_DIST = 70;             // px you must scroll UP before it opens again
+  let lastY = window.scrollY, ticking = false, dir = 0, anchor = lastY;
 
   const setPanel = open => {
     header.classList.toggle('menu-open', open);
@@ -240,12 +244,17 @@
     header.classList.toggle('compact', on);
     setPanel(false);
   };
-  const onScroll = () => {
+    const onScroll = () => {
     ticking = false;
     const y = Math.max(0, window.scrollY);
-    if (!wide.matches || y < SHOW_AFTER) { setCompact(false); lastY = y; return; }
-    if (y > lastY + STEP) { setCompact(true); setPanel(false); lastY = y; }
-    else if (y < lastY - STEP) { setCompact(false); lastY = y; }
+    if (!wide.matches || y < SHOW_AFTER) { setCompact(false); lastY = y; anchor = y; dir = 0; return; }
+    const d = y - lastY;
+    if (d === 0) return;
+    const nd = d > 0 ? 1 : -1;
+    if (nd !== dir) { dir = nd; anchor = lastY; }   // direction changed: start measuring again
+    lastY = y;
+    if (dir === 1 && y - anchor > DOWN_DIST) setCompact(true);
+    else if (dir === -1 && anchor - y > UP_DIST) setCompact(false);
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   wide.addEventListener('change', () => { setCompact(false); lastY = window.scrollY; });
@@ -275,6 +284,7 @@
           <div>
             <h4>Navigate</h4>
             <div class="footer-links">
+              <a href="#/about">About</a>
               <a href="#/howto">How to Play</a>
               <a href="#/store">Store</a>
               <a href="#/vote">Vote</a>
@@ -288,6 +298,7 @@
             <div class="footer-links">
               <a href="#/rules">Rules</a>
               <a href="#/faq">FAQ</a>
+              <a href="/feedback.html">Feedback</a>
               <a href="${esc(C.discordUrl)}" target="_blank" rel="noopener">Report a Bug</a>
               <a href="${esc(C.discordUrl)}" target="_blank" rel="noopener">Discord</a>
             </div>
@@ -384,7 +395,8 @@
       '.grid > *', '.champs > *', '.rules > *', '.faq > *', '.step', '.connect-grid > *',
       '.commands-grid > *', '.commands-toolbar', '.edition-tabs', '.tabs', '.lb-tabs', '.lb-table',
       '.tips', '.online-layout > *', '.store-layout > div > *', '.footer-grid > *', '.staff-note',
-      '.view > .section > .card', '.view > .section > p', '.view > .section > h2'
+      '.view > .section > .card', '.view > .section > p', '.view > .section > h2',
+      '.about-group', '.about-community'
     ].join(',');
     const SKIP = '.hero, .header, .sidebar, [class*="staff-"], [class*="mc-"], .player, .dock, .loader, .modal';
     const DIRS = [['-80px', '0px', '-2deg'], ['0px', '70px', '0deg'], ['80px', '0px', '2deg'], ['0px', '-46px', '0deg']];
