@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account</title>
+<link rel="stylesheet" href="/auth.css"></head><body>
+<main class="card">
+  <h1>Create account</h1>
+  <p class="sub">Use your Minecraft name to leave server feedback.</p>
+  <div>
+    <label for="ign">Minecraft IGN</label>
+    <input id="ign" autocomplete="username" maxlength="16">
+    <div class="hint">3–16 letters, numbers, or underscores.</div>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="new-password">
+    <div class="hint">At least 8 characters.</div>
+    <label for="cf">Confirm password</label>
+    <input id="cf" type="password" autocomplete="new-password">
+    <button id="go" type="button">Create account</button>
+    <div id="msg" class="msg" role="alert"></div>
+  </div>
+  <p class="alt">Already have an account? <a href="/login.html">Log in</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function submit(){
+  const msg=$('msg'),btn=$('go');msg.className='msg';msg.textContent='';
+  btn.disabled=true;
+  try{
+    const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ign:$('ign').value.trim(),password:$('pw').value,confirm:$('cf').value})});
+    const d=await r.json();
+    if(!r.ok){msg.className='msg err';msg.textContent=d.error||'Something went wrong.';}
+    else location.href='/feedback.html';
+  }catch(e){msg.className='msg err';msg.textContent='Could not reach the server. Try again.';}
+  btn.disabled=false;
+}
+$('go').addEventListener('click',submit);
+['ign','pw','cf'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')submit()}));
+</script></body></html>

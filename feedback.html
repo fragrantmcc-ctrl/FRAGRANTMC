@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server feedback</title>
+<link rel="stylesheet" href="/auth.css"></head><body>
+<main class="card" id="card" hidden>
+  <div class="bar"><span>Logged in as <strong id="who"></strong></span><button class="ghost" id="out" type="button">Log out</button></div>
+  <h1>Feedback</h1>
+  <p class="sub">Tell us what to fix, add, or keep.</p>
+  <label for="msgtxt">Your feedback</label>
+  <textarea id="msgtxt" maxlength="2000"></textarea>
+  <div class="hint"><span id="count">0</span>/2000</div>
+  <button id="go" type="button">Send feedback</button>
+  <div id="msg" class="msg" role="alert"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+(async()=>{
+  try{
+    const r=await fetch('/api/me');
+    if(!r.ok){location.href='/login.html';return;}
+    const d=await r.json();$('who').textContent=d.ign;$('card').hidden=false;
+  }catch(e){location.href='/login.html';}
+})();
+$('msgtxt').addEventListener('input',e=>$('count').textContent=e.target.value.length);
+$('go').addEventListener('click',async()=>{
+  const msg=$('msg'),btn=$('go');msg.className='msg';msg.textContent='';btn.disabled=true;
+  try{
+    const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:$('msgtxt').value})});
+    if(r.status===401){location.href='/login.html';return;}
+    const d=await r.json();
+    if(!r.ok){msg.className='msg err';msg.textContent=d.error||'Something went wrong.';}
+    else{msg.className='msg ok';msg.textContent='Thanks! Your feedback was sent.';$('msgtxt').value='';$('count').textContent='0';}
+  }catch(e){msg.className='msg err';msg.textContent='Could not reach the server. Try again.';}
+  btn.disabled=false;
+});
+$('out').addEventListener('click',async()=>{
+  await fetch('/api/logout',{method:'POST'});location.href='/login.html';
+});
+</script></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in</title>
+<link rel="stylesheet" href="/auth.css"></head><body>
+<main class="card">
+  <h1>Log in</h1>
+  <p class="sub">Log in with your Minecraft IGN to send feedback.</p>
+  <div>
+    <label for="ign">Account IGN</label>
+    <input id="ign" autocomplete="username" maxlength="16">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="go" type="button">Log in</button>
+    <div id="msg" class="msg" role="alert"></div>
+  </div>
+  <p class="alt">No account yet? <a href="/register.html">Create one</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function submit(){
+  const msg=$('msg'),btn=$('go');msg.className='msg';msg.textContent='';
+  btn.disabled=true;
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ign:$('ign').value.trim(),password:$('pw').value})});
+    const d=await r.json();
+    if(!r.ok){msg.className='msg err';msg.textContent=d.error||'Something went wrong.';}
+    else location.href='/feedback.html';
+  }catch(e){msg.className='msg err';msg.textContent='Could not reach the server. Try again.';}
+  btn.disabled=false;
+}
+$('go').addEventListener('click',submit);
+['ign','pw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')submit()}));
+</script></body></html>
