@@ -10,8 +10,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "PUT_YOUR_DATABASE_NAME_HERE",
-      "database_id": "PUT_YOUR_DATABASE_ID_HERE"
+      "database_name": "fragrant-accounts",
+      "database_id": "10cf4ff0-99f7-406d-8d2d-7140649d736f"
     }
   ]
 }
