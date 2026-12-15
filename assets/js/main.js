@@ -62,13 +62,22 @@
      ENTRY GATE  —  10 second loading screen, then a simple
      human check. Settings: CONFIG.gate in assets/js/config.js
      ======================================================= */
-  const G = Object.assign({ loadingSeconds: 10, verify: true, rememberVerified: false }, C.gate);
+  const G = Object.assign({ loadingSeconds: 5, verify: true, rememberVerified: true}, C.gate);
   const gate = document.getElementById('gate');
   const $g = id => document.getElementById(id);
   const gateKids = [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT' && el.tagName !== 'NOSCRIPT');
   gateKids.forEach(el => { el.setAttribute('inert', ''); el.dataset.gi = '1'; });
 
-  const sess = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
+const sess = {
+  get(k) {
+    try { return localStorage.getItem(k); }
+    catch { return null; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, v); }
+    catch {}
+  }
+};
   const LOAD_MSGS = ['Loading world…', 'Generating terrain…', 'Planting flowers…', 'Placing blocks…', 'Waking the villagers…', 'Almost ready…'];
 
   function openSite() {

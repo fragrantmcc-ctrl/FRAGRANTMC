@@ -18,7 +18,7 @@ const CONFIG = {
      loadingSeconds   : how long the loading screen shows when someone opens the site
      verify           : true = show the "click the diamond" human check after loading
      rememberVerified : true = only ask once per browser tab (false = every visit)  */
-  gate: { loadingSeconds: 5, verify: true, rememberVerified: false },
+  gate: { loadingSeconds: 5, verify: true, rememberVerified: true },
 
   /* ---------- Music panel (bottom-left) ----------
      Visitors type or click /playsound to play and /stop sound to stop.
