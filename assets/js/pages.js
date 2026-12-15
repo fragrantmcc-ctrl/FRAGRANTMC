@@ -47,23 +47,45 @@
     }
   })();
 
-  /* ======================= HOW TO PLAY ======================= */
+   /* ======================= HOW TO PLAY ======================= */
   (() => {
     const box = $('steps');
-    const fill = t => String(t).replace(/\{ip\}/g, esc(C.serverAddress)).replace(/\{port\}/g, esc(C.bedrockPort));
+    /* {ip} = Bedrock address on the Bedrock tab, main address on Java */
+    const fill = (t, ed) => String(t)
+      .replace(/\{ip\}/g, esc(ed === 'bedrock' ? (C.bedrockAddress || C.serverAddress) : C.serverAddress))
+      .replace(/\{port\}/g, esc(C.bedrockPort));
+
+    /* Bedrock steps live here and override config.js. One click per step. */
+    const BEDROCK_STEPS = [
+      { title: 'Press Play',           text: 'Launch Minecraft: Bedrock Edition and press <b>Play</b>.',                           image: 'assets/images/howto/bedrock-1.png' },
+      { title: 'Open Servers',         text: 'After pressing Play, click the <b>Servers</b> tab.',                                 image: 'assets/images/howto/bedrock-2.png' },
+      { title: 'Add Server',           text: 'Next, click <b>Add Server</b>.',                                                     image: 'assets/images/howto/bedrock-3.png' },
+      { title: 'Enter server details', text: 'Server Name: anything you like. Server Address: <b>{ip}</b>. Port: <b>{port}</b>.', image: 'assets/images/howto/bedrock-4.png' },
+      { title: 'Click Add &amp; Play', text: 'Click <b>Add &amp; Play</b>.',                                                       image: 'assets/images/howto/bedrock-5.png' }
+    ];
+
+    /* Closing slot after the last step (not numbered). Edit title / text / image here. */
+    const WELCOME = {
+      title: 'Welcome to the server, yeyy! 🎉',
+      text: 'You are in! Explore, build and have fun.',
+      image: 'assets/images/howto/welcome.png',
+      closing: true
+    };
 
     function render(ed) {
-      const steps = (C.howToPlay && C.howToPlay[ed]) || [];
-      box.innerHTML = steps.map((s, i) => `
+      const base = ed === 'bedrock' ? BEDROCK_STEPS : ((C.howToPlay && C.howToPlay[ed]) || []);
+      const steps = [...base, WELCOME];
+      let n = 0;
+      box.innerHTML = steps.map(s => `
         <article class="card step">
           <figure class="slot">
             <img src="${esc(s.image || '')}" alt="${esc(s.title)} screenshot" loading="lazy">
             <div class="slot-ph"><b>📷 Screenshot slot</b>${C.showSlotHints ? `<small>${esc(s.image || '')}</small>` : ''}</div>
           </figure>
           <div>
-            <span class="step-num">${i + 1}</span>
+            ${s.closing ? '' : `<span class="step-num">${++n}</span>`}
             <h3>${esc(s.title)}</h3>
-            <p>${fill(s.text)}</p>
+            <p>${fill(s.text, ed)}</p>
           </div>
         </article>`).join('');
       box.querySelectorAll('.slot img').forEach(img => {
@@ -86,7 +108,6 @@
     /* #/howto/bedrock opens the Bedrock tab */
     pick(edTabs.find(t => t.dataset.ed === (/\/bedrock$/i.test(location.hash) ? 'bedrock' : 'java')));
   })();
-
   /* ======================= VOTE ======================= */
   $('vote-list').innerHTML = C.voteSites.map((v, i) => `
     <article class="card vote-card">
