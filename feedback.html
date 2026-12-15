@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,11 +32,7 @@ body {
 
 button,input,textarea { font:inherit; }
 
-button {
-  cursor:pointer;
-  border:0;
-}
-
+button { cursor:pointer; border:0; }
 a { color:var(--green2); }
 
 .page {
@@ -74,9 +71,7 @@ a { color:var(--green2); }
   text-decoration:none;
 }
 
-.nav button:hover,.nav a:hover {
-  border-color:var(--green);
-}
+.nav button:hover,.nav a:hover { border-color:var(--green); }
 
 .hero {
   text-align:center;
@@ -122,10 +117,7 @@ h1 {
   color:var(--green2);
 }
 
-.stat span {
-  color:var(--muted);
-  font-size:13px;
-}
+.stat span { color:var(--muted); font-size:13px; }
 
 .section-title {
   display:flex;
@@ -135,10 +127,7 @@ h1 {
   margin:48px 0 18px;
 }
 
-.section-title h2 {
-  margin:0;
-  font-size:22px;
-}
+.section-title h2 { margin:0; font-size:22px; }
 
 .panel {
   background:var(--panel);
@@ -185,10 +174,7 @@ textarea,input[type="file"] {
   color:var(--text);
 }
 
-textarea {
-  min-height:120px;
-  resize:vertical;
-}
+textarea { min-height:120px; resize:vertical; }
 
 textarea:focus,input:focus-visible,button:focus-visible {
   outline:2px solid var(--green);
@@ -202,10 +188,7 @@ textarea:focus,input:focus-visible,button:focus-visible {
   margin-top:5px;
 }
 
-.stars {
-  display:flex;
-  gap:5px;
-}
+.stars { display:flex; gap:5px; }
 
 .star {
   padding:2px;
@@ -294,20 +277,14 @@ textarea:focus,input:focus-visible,button:focus-visible {
   gap:11px;
 }
 
-.review-top .avatar {
-  width:42px;
-  height:42px;
-}
+.review-top .avatar { width:42px; height:42px; }
 
 .review-name {
   font-weight:800;
   overflow-wrap:anywhere;
 }
 
-.review-date {
-  color:var(--muted);
-  font-size:12px;
-}
+.review-date { color:var(--muted); font-size:12px; }
 
 .review-stars {
   color:var(--gold);
@@ -328,10 +305,7 @@ textarea:focus,input:focus-visible,button:focus-visible {
   margin-top:14px;
 }
 
-.review-actions button {
-  font-size:12px;
-  padding:7px 10px;
-}
+.review-actions button { font-size:12px; padding:7px 10px; }
 
 .empty {
   padding:35px;
@@ -482,6 +456,7 @@ textarea:focus,input:focus-visible,button:focus-visible {
 
 <script>
 const API_BASE = 'https://api.fragrantmc.fun';
+
 const AVATAR_FALLBACK =
   'data:image/svg+xml,' +
   encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#14231b"/><circle cx="50" cy="37" r="18" fill="#43e58b"/><path d="M15 95c3-23 17-35 35-35s32 12 35 35" fill="#43e58b"/></svg>`);
@@ -492,6 +467,10 @@ let currentUser = null;
 let selectedRating = 5;
 let editingId = null;
 let reviews = [];
+
+// Prevent multiple simultaneous review submissions.
+let isSubmittingReview = false;
+let isUploadingAvatar = false;
 
 function setMessage(id, message, type = '') {
   const el = $(id);
@@ -559,12 +538,10 @@ $('reviewText').addEventListener('input', () => {
 });
 
 async function api(path, options = {}) {
-  const response = await fetch(`${API_BASE}${path}`, {
+  return fetch(`${API_BASE}${path}`, {
     credentials:'include',
     ...options
   });
-
-  return response;
 }
 
 async function loadAccount() {
@@ -642,18 +619,18 @@ function renderReviews() {
 
   const cards = reviews.map(reviewCard).join('');
 
+  // Render each review once. This prevents duplicate visible cards.
   area.innerHTML = `
     <div class="review-viewport">
       <div class="review-track">
-        ${cards}
         ${cards}
       </div>
     </div>
     <p class="muted" style="font-size:12px">Hover over the reviews to pause the movement. On mobile, swipe to browse.</p>
   `;
 
-  // Allow touch users to swipe horizontally.
   const viewport = area.querySelector('.review-viewport');
+
   let startX = 0;
   let startScroll = 0;
 
@@ -716,9 +693,15 @@ function cancelEdit() {
   setMessage('reviewMessage', '');
 }
 
-$('cancelEdit').addEventListener('click', cancelEdit);
+$('cancelEdit').addEventListener('click', () => {
+  if (isSubmittingReview) return;
+  cancelEdit();
+});
 
 $('submitReview').addEventListener('click', async () => {
+  // Ignore repeated clicks while a request is already running.
+  if (isSubmittingReview) return;
+
   const message = $('reviewText').value.trim();
   const button = $('submitReview');
 
@@ -727,14 +710,22 @@ $('submitReview').addEventListener('click', async () => {
     return;
   }
 
+  if (!Number.isInteger(selectedRating) || selectedRating < 1 || selectedRating > 5) {
+    setMessage('reviewMessage', 'Please select a valid rating.', 'error');
+    return;
+  }
+
+  isSubmittingReview = true;
   button.disabled = true;
+
+  const isEditing = editingId !== null;
+  const submittedEditingId = editingId;
+
   setMessage('reviewMessage', 'Sending...');
 
   try {
-    const isEditing = editingId !== null;
-
     const response = await api(
-      isEditing ? `/api/feedback/${editingId}` : '/api/feedback',
+      isEditing ? `/api/feedback/${submittedEditingId}` : '/api/feedback',
       {
         method: isEditing ? 'PUT' : 'POST',
         headers: { 'Content-Type':'application/json' },
@@ -752,16 +743,21 @@ $('submitReview').addEventListener('click', async () => {
     }
 
     cancelEdit();
+
     setMessage(
       'reviewMessage',
-      isEditing ? 'Your review was updated.' : 'Thank you! Your feedback was posted.',
+      isEditing
+        ? 'Your review was updated.'
+        : 'Thank you! Your feedback was posted.',
       'success'
     );
 
     await loadReviews();
+
   } catch (error) {
-    setMessage('reviewMessage', error.message, 'error');
+    setMessage('reviewMessage', error.message || 'Something went wrong.', 'error');
   } finally {
+    isSubmittingReview = false;
     button.disabled = false;
   }
 });
@@ -800,6 +796,7 @@ $('reviewArea').addEventListener('click', async event => {
       if (editingId === id) cancelEdit();
 
       await loadReviews();
+
     } catch (error) {
       alert(error.message);
       button.disabled = false;
@@ -808,6 +805,8 @@ $('reviewArea').addEventListener('click', async event => {
 });
 
 $('uploadAvatar').addEventListener('click', async () => {
+  if (isUploadingAvatar) return;
+
   const file = $('avatarInput').files[0];
   const button = $('uploadAvatar');
 
@@ -831,6 +830,7 @@ $('uploadAvatar').addEventListener('click', async () => {
   const form = new FormData();
   form.append('avatar', file);
 
+  isUploadingAvatar = true;
   button.disabled = true;
   setMessage('avatarMessage', 'Uploading avatar...');
 
@@ -852,9 +852,11 @@ $('uploadAvatar').addEventListener('click', async () => {
 
     setMessage('avatarMessage', 'Profile picture updated!', 'success');
     await loadReviews();
+
   } catch (error) {
-    setMessage('avatarMessage', error.message, 'error');
+    setMessage('avatarMessage', error.message || 'Avatar upload failed.', 'error');
   } finally {
+    isUploadingAvatar = false;
     button.disabled = false;
   }
 });
