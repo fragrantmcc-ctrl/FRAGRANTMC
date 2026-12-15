@@ -1,3 +1,4 @@
+
 {
   "name": "fragrantmc",
   "main": "worker.js",
@@ -7,11 +8,20 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    "ADMIN_IGNS": "GengGinerr"
+  },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "PUT_YOUR_DATABASE_NAME_HERE",
-      "database_id": "PUT_YOUR_DATABASE_ID_HERE"
+      "database_name": "fragrant-accounts",
+      "database_id": "10cf4ff0-99f7-406d-8d2d-7140649d736f"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "AVATARS",
+      "bucket_name": "fragrantmc-avatars"
     }
   ]
 }
