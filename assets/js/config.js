@@ -61,6 +61,7 @@ const CONFIG = {
     { name: 'Krimmmmm',   ranks: ['MODERATOR'],          motd: 'One warning is a courtesy. The second is a consequence.' },
     { name: '.galvsteel', ranks: ['STAFF'], motd: 'Here to keep things fair, friendly, and fun.' },
     { name: 'santosdavid0516', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
+    { name: '.JaiLunariX', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
   ],
 
   /* Staff skin picture. pose: 'default', 'relaxing', 'walking', 'crossed', 'cheering'…  crop: 'bust' | 'full' | 'face'
