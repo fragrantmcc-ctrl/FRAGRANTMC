@@ -246,35 +246,19 @@ textarea:focus,input:focus-visible,button:focus-visible {
 
 .review-viewport {
   overflow:hidden;
+  overflow:clip;
   position:relative;
-  padding:4px 0 12px;
+  margin:4px 0 12px;
 }
 
+.review-track { position:relative; }
 
-.review-track {
-  display: flex;
-  width: max-content;
-  gap: 16px;
-  animation: drift 15s linear infinite;
-  will-change: transform;
-}
-
-.review-viewport:hover .review-track {
-  animation-play-state: paused;
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-
-.review-viewport:hover .review-track {
-  animation-play-state:paused;
+.review-track .review-card {
+  position:absolute;
+  top:0;
+  left:0;
+  animation:none;
+  will-change:transform;
 }
 
 .review-card {
@@ -364,6 +348,8 @@ textarea:focus,input:focus-visible,button:focus-visible {
     animation-iteration-count:1 !important;
     scroll-behavior:auto !important;
   }
+  .review-track { display:flex; flex-wrap:wrap; gap:16px; height:auto !important; }
+  .review-track .review-card { position:static; height:auto !important; transform:none !important; }
 }
 </style>
 </head>
@@ -632,30 +618,74 @@ function renderReviews() {
 
   const cards = reviews.map(reviewCard).join('');
 
-  // Render each review once. This prevents duplicate visible cards.
+  // Each review appears once. A card that leaves on the left comes back on the right.
   area.innerHTML = `
     <div class="review-viewport">
       <div class="review-track">
         ${cards}
       </div>
     </div>
-    <p class="muted" style="font-size:12px">Hover over the reviews to pause the movement. On mobile, swipe to browse.</p>
+    <p class="muted" style="font-size:12px">Hover over the reviews to pause the movement.</p>
   `;
 
-  const viewport = area.querySelector('.review-viewport');
+  startLoop(area.querySelector('.review-viewport'));
+}
 
-  let startX = 0;
-  let startScroll = 0;
+const LOOP_SPEED = 50;   // pixels per second (higher = faster)
+const CARD_GAP = 16;
+let stopLoop = () => {};
 
-  viewport.addEventListener('touchstart', event => {
-    startX = event.touches[0].clientX;
-    startScroll = viewport.scrollLeft;
-  }, { passive:true });
+function startLoop(viewport) {
+  stopLoop();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  viewport.addEventListener('touchmove', event => {
-    const distance = startX - event.touches[0].clientX;
-    viewport.scrollLeft = startScroll + distance;
-  }, { passive:true });
+  const track = viewport.querySelector('.review-track');
+  const cards = [...track.children];
+  let offset = 0, last = null, frame = 0;
+  let hovering = false, focused = false;
+  let cardWidth = 0, spacing = 0, loop = 0;
+
+  function measure() {
+    cards.forEach(card => card.style.height = 'auto');
+    cardWidth = cards[0].offsetWidth;
+    const height = Math.max(...cards.map(card => card.offsetHeight));
+    cards.forEach(card => card.style.height = `${height}px`);
+    track.style.height = `${height}px`;
+
+    // The loop is always wider than the screen area, so cards only jump while out of sight.
+    loop = Math.max(cards.length * (cardWidth + CARD_GAP),
+                    viewport.clientWidth + cardWidth + CARD_GAP);
+    spacing = loop / cards.length;
+    place();
+  }
+
+  function place() {
+    cards.forEach((card, i) => {
+      let x = (i * spacing - offset + cardWidth) % loop;
+      if (x < 0) x += loop;
+      card.style.transform = `translate3d(${x - cardWidth}px,0,0)`;
+    });
+  }
+
+  function tick(time) {
+    if (last !== null && !hovering && !focused) {
+      offset = (offset + LOOP_SPEED * Math.min(time - last, 100) / 1000) % loop;
+      place();
+    }
+    last = time;
+    frame = requestAnimationFrame(tick);
+  }
+
+  viewport.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  viewport.addEventListener('pointerleave', () => hovering = false);
+  viewport.addEventListener('focusin', e => focused = e.target.matches(':focus-visible'));
+  viewport.addEventListener('focusout', () => focused = false);
+
+  const observer = new ResizeObserver(measure);
+  observer.observe(viewport);
+  measure();
+  frame = requestAnimationFrame(tick);
+  stopLoop = () => { cancelAnimationFrame(frame); observer.disconnect(); };
 }
 
 async function loadReviews() {
