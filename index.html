@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500..700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Bump the ?v= number every time you change style.css so browsers and Cloudflare fetch the new file -->
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-page="home" class="gated">
 
@@ -626,11 +627,48 @@
       </section>
 
     </div>
+
+    <!-- ======================= LIVE CHAT ======================= -->
+    <div class="view" data-view="chat" data-title="Live Chat · FRAGRANT MC" hidden>
+
+      <section class="page-head container">
+        <div class="eyebrow">Community in real time</div>
+        <h1>Live Server Chat</h1>
+        <p>See what's happening in FRAGRANT MC, directly from the game.</p>
+      </section>
+
+      <section class="section container">
+        <div class="card mc-chat">
+          <div class="mc-chat-header">
+            <div>
+              <h2>Server Chat</h2>
+              <p>Live messages from online players</p>
+            </div>
+            <span id="chat-status" class="chat-status">
+              <span class="chat-status-dot"></span>
+              Connecting...
+            </span>
+          </div>
+
+          <div id="chat-log" class="mc-chat-log" role="log" aria-live="polite">
+            <div class="chat-empty">Connecting to the server chat...</div>
+          </div>
+
+          <div class="mc-chat-footer">
+            <span>Read-only chat</span>
+            <span>Messages update automatically</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
   </main>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/ping.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/chat.js"></script>
   <script src="assets/js/leaderboards.js"></script>
   <script src="assets/js/staff.js"></script>
   <script src="assets/js/store.js"></script>
