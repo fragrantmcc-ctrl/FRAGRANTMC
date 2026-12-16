@@ -17,6 +17,7 @@
     ['howto', 'How to Play', '#/howto'],
     ['vote', 'Vote', '#/vote'],
     ['online', 'Online', '#/online'],
+    ['chat', 'Live Chat', '#/chat'],
     ['leaderboards', 'Leaderboards', '#/leaderboards'],
     ['commands', 'Commands', '#/commands'],
     ['staff', 'Staff', '#/staff'],
@@ -300,6 +301,7 @@ const sess = {
               <a href="#/online">Online</a>
               <a href="#/leaderboards">Leaderboards</a>
               <a href="#/staff">Staff</a>
+              <a href="#/chat">Live Chat</a>
             </div>
           </div>
           <div>
