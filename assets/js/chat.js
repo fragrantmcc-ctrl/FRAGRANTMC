@@ -32,7 +32,7 @@
   animation:fcbIn .25s ease-out;transition:background .15s}
 .mc-chat .chat-row:hover{background:rgba(255,255,255,.045)}
 @keyframes fcbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.mc-chat .chat-avatar{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;
+.mc-chat .chat-avatar{flex:none;width:38px;height:38px;border-radius:50%;background-repeat:no-repeat;
   image-rendering:pixelated;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 .mc-chat .chat-body{flex:1;min-width:0}
 .mc-chat .chat-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
@@ -76,6 +76,53 @@
     statusEl.appendChild(document.createTextNode(text));
   }
 
+  /* ---------- avatars ---------- */
+  // Built-in pixel face, always underneath, so an avatar is never blank.
+  var FALLBACK = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">' +
+    '<path fill="#2f6b4c" d="M0 0h8v8H0z"/><path fill="#7ee0b0" d="M1 3h2v1H1zM5 3h2v1H5zM2 6h4v1H2z"/></svg>');
+  var bedrockSkins = {};   // xuid -> Promise of texture id
+
+  function layer(el, images, sizes, positions) {
+    el.style.backgroundImage = images.map(function (u) { return 'url("' + u + '")'; }).join(",");
+    el.style.backgroundSize = sizes.join(",");
+    el.style.backgroundPosition = positions.join(",");
+  }
+
+  function avatar(m) {
+    var el = document.createElement("div");
+    el.className = "chat-avatar";
+    el.setAttribute("aria-hidden", "true");
+    layer(el, [FALLBACK], ["cover"], ["center"]);
+
+    var uuid = String(m.uuid || "").toLowerCase().replace(/-/g, "");
+    var name = String(m.name || "");
+
+    if (/^0{16}[0-9a-f]{16}$/.test(uuid)) {            // Bedrock (Floodgate) player
+      bedrockAvatar(el, BigInt("0x" + uuid.slice(16)).toString());
+    } else if (/^[A-Za-z0-9_]{1,16}$/.test(name)) {    // Java player: look up by name
+      layer(el, ["https://mc-heads.net/avatar/" + name + "/48", FALLBACK],
+            ["cover", "cover"], ["center", "center"]);
+    }
+    return el;
+  }
+
+  function bedrockAvatar(el, xuid) {
+    if (!bedrockSkins[xuid]) {
+      bedrockSkins[xuid] = fetch("https://api.geysermc.org/v2/skin/" + xuid)
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (d) { return d.texture_id || null; })
+        .catch(function () { delete bedrockSkins[xuid]; return null; });
+    }
+    bedrockSkins[xuid].then(function (id) {
+      if (!id || !/^[0-9a-f]+$/i.test(id)) return;     // no skin stored: keep the pixel face
+      var skin = "https://textures.minecraft.net/texture/" + id;
+      // crop the hat layer and the face out of the 64x64 skin
+      layer(el, [skin, skin, FALLBACK], ["800% 800%", "800% 800%", "cover"],
+            ["71.4286% 14.2857%", "14.2857% 14.2857%", "center"]);
+    });
+  }
+
   function add(m) {
     var empty = log.querySelector(".chat-empty");
     if (empty) empty.remove();
@@ -84,16 +131,7 @@
     var row = document.createElement("div");
     row.className = "chat-row";
 
-    var img = document.createElement("img");
-    img.className = "chat-avatar";
-    img.alt = "";
-    img.loading = "lazy";
-    img.width = 38; img.height = 38;
-    img.src = "https://mc-heads.net/avatar/" + encodeURIComponent(m.uuid || m.name) + "/48";
-    img.onerror = function () {                       // e.g. Bedrock/Floodgate UUIDs
-      img.onerror = null;
-      img.src = "https://mc-heads.net/avatar/" + encodeURIComponent(String(m.name).replace(/^\./, "")) + "/48";
-    };
+    var img = avatar(m);
 
     var body = document.createElement("div");
     body.className = "chat-body";
