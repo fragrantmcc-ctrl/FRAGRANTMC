@@ -247,18 +247,24 @@ textarea:focus,input:focus-visible,button:focus-visible {
 .review-viewport {
   overflow:hidden;
   overflow:clip;
-  position:relative;
-  margin:4px 0 12px;
+  padding:6px 0 12px;
 }
 
-.review-track { position:relative; }
+.review-track {
+  display:flex;
+  gap:16px;
+  width:max-content;
+}
 
 .review-track .review-card {
-  position:absolute;
-  top:0;
-  left:0;
   animation:none;
-  will-change:transform;
+  transition:translate .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.review-track .review-card:hover {
+  translate:0 -4px;
+  border-color:var(--green);
+  box-shadow:0 6px 18px rgba(67,229,139,.12);
 }
 
 .review-card {
@@ -348,8 +354,7 @@ textarea:focus,input:focus-visible,button:focus-visible {
     animation-iteration-count:1 !important;
     scroll-behavior:auto !important;
   }
-  .review-track { display:flex; flex-wrap:wrap; gap:16px; height:auto !important; }
-  .review-track .review-card { position:static; height:auto !important; transform:none !important; }
+  .review-track { width:auto; flex-wrap:wrap; }
 }
 </style>
 </head>
@@ -618,21 +623,20 @@ function renderReviews() {
 
   const cards = reviews.map(reviewCard).join('');
 
-  // Each review appears once. A card that leaves on the left comes back on the right.
+  // Each review appears once, in order. After the last one leaves, wait, then start again.
   area.innerHTML = `
     <div class="review-viewport">
       <div class="review-track">
         ${cards}
       </div>
     </div>
-    <p class="muted" style="font-size:12px">Hover over the reviews to pause the movement.</p>
   `;
 
   startLoop(area.querySelector('.review-viewport'));
 }
 
-const LOOP_SPEED = 50;   // pixels per second (higher = faster)
-const CARD_GAP = 16;
+const SLIDE_SPEED = 45;    // pixels per second (higher = faster)
+const END_PAUSE = 5000;    // milliseconds to wait after the last review leaves
 let stopLoop = () => {};
 
 function startLoop(viewport) {
@@ -640,52 +644,37 @@ function startLoop(viewport) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const track = viewport.querySelector('.review-track');
-  const cards = [...track.children];
-  let offset = 0, last = null, frame = 0;
-  let hovering = false, focused = false;
-  let cardWidth = 0, spacing = 0, loop = 0;
+  let animation = null;
+  let lastSize = '';
 
-  function measure() {
-    cards.forEach(card => card.style.height = 'auto');
-    cardWidth = cards[0].offsetWidth;
-    const height = Math.max(...cards.map(card => card.offsetHeight));
-    cards.forEach(card => card.style.height = `${height}px`);
-    track.style.height = `${height}px`;
+  function update() {
+    const start = viewport.clientWidth;   // just off the right edge
+    const end = track.offsetWidth;        // distance until the last card is gone
+    const size = `${start}:${end}`;
+    if (size === lastSize) return;
+    lastSize = size;
 
-    // The loop is always wider than the screen area, so cards only jump while out of sight.
-    loop = Math.max(cards.length * (cardWidth + CARD_GAP),
-                    viewport.clientWidth + cardWidth + CARD_GAP);
-    spacing = loop / cards.length;
-    place();
-  }
+    const slide = (start + end) / SLIDE_SPEED * 1000;
+    const total = slide + END_PAUSE;
+    const frames = [
+      { transform:`translate3d(${start}px,0,0)`, offset:0 },
+      { transform:`translate3d(${-end}px,0,0)`, offset:slide / total },
+      { transform:`translate3d(${-end}px,0,0)`, offset:1 }
+    ];
 
-  function place() {
-    cards.forEach((card, i) => {
-      let x = (i * spacing - offset + cardWidth) % loop;
-      if (x < 0) x += loop;
-      card.style.transform = `translate3d(${x - cardWidth}px,0,0)`;
-    });
-  }
-
-  function tick(time) {
-    if (last !== null && !hovering && !focused) {
-      offset = (offset + LOOP_SPEED * Math.min(time - last, 100) / 1000) % loop;
-      place();
+    if (!animation) {
+      animation = track.animate(frames, { duration:total, iterations:Infinity });
+    } else {
+      animation.effect.setKeyframes(frames);
+      animation.effect.updateTiming({ duration:total });
     }
-    last = time;
-    frame = requestAnimationFrame(tick);
   }
 
-  viewport.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-  viewport.addEventListener('pointerleave', () => hovering = false);
-  viewport.addEventListener('focusin', e => focused = e.target.matches(':focus-visible'));
-  viewport.addEventListener('focusout', () => focused = false);
-
-  const observer = new ResizeObserver(measure);
+  const observer = new ResizeObserver(update);
   observer.observe(viewport);
-  measure();
-  frame = requestAnimationFrame(tick);
-  stopLoop = () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  observer.observe(track);
+  update();
+  stopLoop = () => { observer.disconnect(); if (animation) animation.cancel(); };
 }
 
 async function loadReviews() {
