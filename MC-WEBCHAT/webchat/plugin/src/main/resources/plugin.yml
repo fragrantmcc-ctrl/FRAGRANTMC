@@ -1,0 +1,5 @@
+name: WebChat
+version: '${project.version}'
+main: dev.webchat.WebChatPlugin
+api-version: '1.21'
+description: Sends player chat messages (not commands) to a website.

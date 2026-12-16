@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Chat</title>
+<style>
+  :root { --bg:#fff; --fg:#1b1b1f; --muted:#6b6b76; --line:#e2e2e8; --accent:#2f7d32; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16161a; --fg:#ececf1; --muted:#8e8e9a; --line:#2c2c34; --accent:#6fcf73; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui, sans-serif; }
+  #wrap { max-width:720px; margin:0 auto; padding:16px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  #status { font-size:12px; color:var(--muted); }
+  #log { height:70vh; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .row { display:flex; gap:8px; align-items:flex-start; padding:4px 0; }
+  .row img { width:24px; height:24px; border-radius:4px; image-rendering:pixelated; }
+  .name { font-weight:600; color:var(--accent); }
+  .meta { color:var(--muted); font-size:11px; margin-left:6px; }
+  .text { word-break:break-word; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header><h2 style="margin:0">Server Chat</h2><span id="status">connecting…</span></header>
+  <div id="log" role="log" aria-live="polite"></div>
+</div>
+<script>
+const WS_URL = "wss://chat.yourdomain.com/ws";   // <-- your Worker URL
+
+const log = document.getElementById("log");
+const status = document.getElementById("status");
+
+function add(m) {
+  const stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 40;
+  const row = document.createElement("div"); row.className = "row";
+  const img = document.createElement("img");
+  img.src = "https://mc-heads.net/avatar/" + encodeURIComponent(m.uuid || m.name) + "/24";
+  img.alt = "";
+  const body = document.createElement("div");
+  const name = document.createElement("span"); name.className = "name"; name.textContent = m.name;
+  const meta = document.createElement("span"); meta.className = "meta";
+  meta.textContent = (m.server ? m.server + " · " : "") + new Date(m.ts).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  const text = document.createElement("div"); text.className = "text"; text.textContent = m.msg;  // textContent = XSS-safe
+  body.append(name, meta, text);
+  row.append(img, body);
+  log.append(row);
+  while (log.children.length > 300) log.firstChild.remove();
+  if (stick) log.scrollTop = log.scrollHeight;
+}
+
+let delay = 1000;
+function connect() {
+  const ws = new WebSocket(WS_URL);
+  ws.onopen = () => { status.textContent = "live"; delay = 1000; };
+  ws.onmessage = (e) => {
+    const d = JSON.parse(e.data);
+    if (d.type === "history") { log.textContent = ""; d.messages.forEach(add); log.scrollTop = log.scrollHeight; }
+    else if (d.type === "message") add(d.message);
+  };
+  ws.onclose = () => { status.textContent = "reconnecting…"; setTimeout(connect, delay); delay = Math.min(delay * 2, 15000); };
+}
+connect();
+</script>
+</body>
+</html>

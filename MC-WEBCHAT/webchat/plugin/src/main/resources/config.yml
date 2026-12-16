@@ -1,0 +1,6 @@
+# Your Cloudflare Worker ingest URL
+url: "https://chat.example.com/ingest"
+# Must match the API_KEY secret you set on the Worker
+api-key: "CHANGE_ME"
+# Shown on the website next to messages
+server-name: "Survival"
