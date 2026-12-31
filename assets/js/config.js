@@ -59,9 +59,10 @@ const CONFIG = {
   staff: [
     { name: 'GengGinerr', ranks: ['OWNER', 'DEVELOPER'], motd: 'Building a world worth coming back to.', status: 'idle' },
     { name: 'Krimmmmm',   ranks: ['MODERATOR'],          motd: 'One warning is a courtesy. The second is a consequence.' },
+     { name: 'santosdavid0516', ranks: ['MODERATOR'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
     { name: '.galvsteel', ranks: ['STAFF'], motd: 'Here to keep things fair, friendly, and fun.' },
-    { name: 'santosdavid0516', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
     { name: '.JaiLunariX', ranks: ['SUPPORTER'], motd: 'Always ready to help, guide, and make every player feel welcome.'},
+    { name: 'carrothead', ranks ['SUPPORTER'], motd: 'Bigyan moko 5 mins Mag iisip pa ko ng pang malupitang line.'},
   ],
 
   /* Staff skin picture. pose: 'default', 'relaxing', 'walking', 'crossed', 'cheering'…  crop: 'bust' | 'full' | 'face'
