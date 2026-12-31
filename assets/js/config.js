@@ -157,7 +157,6 @@ const CONFIG = {
     { id: 'cos6', category: 'keys', name: 'STEAMSPARKS KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-06.png' },
     { id: 'cos7', category: 'keys', name: 'BONITA KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-07.png' },
     { id: 'cos8', category: 'keys', name: 'GALAXIAL KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-08.png' },
-    { id: 'cos8', category: 'keys', name: 'GALAXIAL KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-08.png' },
     { id: 'cos9',  category: 'keys', name: 'MARIPOSA KEY',  price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-09.png' },
     { id: 'cos10', category: 'keys', name: 'MOONVEIL KEY', price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-10.png' },
     { id: 'cos11', category: 'keys', name: 'LUXENTURA KEY',  price: 50, desc: 'One key for this cosmetic.', image: 'assets/images/cosmetic-11.png' }
